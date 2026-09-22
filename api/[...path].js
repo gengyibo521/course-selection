@@ -37,10 +37,10 @@ function requireAdmin(req) {
 
 async function allCourses(includeHidden = false) {
   const [courseRows, reviewRows, questionRows, answerRows] = await Promise.all([
-    db.list('courses', 'select=*&order=created_at.desc&limit=10000'),
-    db.list('reviews', 'select=*&order=created_at.desc&limit=10000'),
-    db.list('questions', 'select=*&order=created_at.desc&limit=10000'),
-    db.list('answers', 'select=*&order=created_at.desc&limit=10000')
+    db.listAll('courses', 'select=*&order=created_at.desc'),
+    db.listAll('reviews', 'select=*&order=created_at.desc'),
+    db.listAll('questions', 'select=*&order=created_at.desc'),
+    db.listAll('answers', 'select=*&order=created_at.desc')
   ]);
   const courses = courseRows.map(row => ({
     id: row.id, name: row.name, teacher: row.teacher, category: row.category, status: row.status,
