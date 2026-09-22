@@ -107,7 +107,12 @@ module.exports = async (req, res) => {
       if (!requireAdmin(req)) return send(res, 401, { error: '请先以管理员身份登录' });
       const courseId = parts[2], reviewId = parts[3] === 'reviews' ? parts[4] : null;
       const table = reviewId ? 'reviews' : 'courses', query = reviewId ? `course_id=${iso(courseId)}&id=${iso(reviewId)}` : `id=${iso(courseId)}`;
-      if (req.method === 'DELETE') { const deleted = await db.remove(table, query); if (!deleted?.length) return send(res, 404, { error: reviewId ? '评价不存在' : '课程不存在' }); return send(res, 200, { ok: true }); }
+      if (req.method === 'DELETE') {
+        console.info('Deleting moderation content', { table, courseId, reviewId: reviewId || null });
+        const deleted = await db.remove(table, query);
+        if (!deleted?.length) return send(res, 404, { error: reviewId ? '评价不存在' : '课程不存在' });
+        return send(res, 200, { ok: true });
+      }
       if (!['pending', 'approved', 'hidden'].includes(input.status)) return send(res, 400, { error: '无效的审核状态' });
       const updated = await db.update(table, query, { status: input.status, moderated_at: now() });
       if (!updated?.length) return send(res, 404, { error: reviewId ? '评价不存在' : '课程不存在' });
@@ -138,6 +143,7 @@ module.exports = async (req, res) => {
     }
     return send(res, 404, { error: '接口不存在' });
   } catch (error) {
-    console.error(error); return send(res, 500, { error: error.message || '服务器错误' });
+    console.error('API request failed', { method: req.method, url: req.url, message: error.message, stack: error.stack });
+    return send(res, 500, { error: error.message || '服务器错误' });
   }
 };
