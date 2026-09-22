@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { randomUUID } = require('crypto');
 
-const root = __dirname;
+const root = path.join(__dirname, '..');
 const dataFile = path.join(root, 'data', 'courses.json');
 const publicDir = path.join(root, 'public');
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };

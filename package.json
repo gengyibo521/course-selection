@@ -2,5 +2,5 @@
   "name": "course-atlas",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "start": "node local-server.js", "dev": "node local-server.js" }
+  "scripts": { "start": "node scripts/local-server.js", "dev": "node scripts/local-server.js" }
 }

@@ -66,7 +66,7 @@ node scripts/migrate_to_supabase.js
 4. 添加变量后，在 Vercel 的 **Deployments** 页面执行一次 **Redeploy**。
 5. 打开 `https://你的项目.vercel.app/api/courses`；若返回课程 JSON，说明 API 和数据库已正常连接。再打开首页，依次测试课程浏览、提交评价、管理员登录和审核。
 
-本地仍可使用 `npm start` 进行 JSON 数据模式开发；Vercel 不会运行 [`local-server.js`](local-server.js)，而是运行 [`api/[...path].js`](api/[...path].js)。
+本地仍可使用 `npm start` 进行 JSON 数据模式开发；Vercel 不会运行 [`scripts/local-server.js`](scripts/local-server.js)，而是运行 [`api/[...path].js`](api/[...path].js)。
 
 ## 数据导入
 
@@ -80,7 +80,7 @@ python scripts/import_excel.py
 
 ## 目录说明
 
-- `local-server.js`：零依赖 Node.js 服务及本地 API
+- `scripts/local-server.js`：零依赖 Node.js 服务及本地 API
 - `api/[...path].js`：部署到 Vercel 的无状态 API
 - `lib/supabase.js`：Vercel 服务端到 Supabase 的零依赖请求封装
 - `public/`：响应式前端页面
