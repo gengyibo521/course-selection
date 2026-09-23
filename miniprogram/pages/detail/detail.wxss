@@ -12,6 +12,9 @@
   letter-spacing: -1rpx;
 }
 .detail-meta { color: #62767b; margin-top: 12rpx; font-size: 26rpx; }
+.detail-rating { display: flex; flex-wrap: wrap; gap: 10rpx 16rpx; align-items: baseline; margin-top: 18rpx; color: #62767b; font-size: 22rpx; }
+.rating-value { color: #f4774e; font-size: 32rpx; font-weight: 700; }
+.rank-text { color: #0d5b73; font-weight: 700; }
 
 .tabs {
   display: flex;
@@ -35,6 +38,9 @@
   padding: 26rpx;
 }
 .contribute-title { font-weight: 700; margin-bottom: 16rpx; }
+.rating-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14rpx; margin-bottom: 18rpx; }
+.rating-field { background: #fffefa; border: 1rpx solid #c9d5d1; padding: 14rpx 16rpx; color: #62767b; font-size: 23rpx; }
+.rating-field picker { margin-top: 6rpx; color: #162b34; font-weight: 700; }
 .contribute-input {
   width: 100%;
   min-height: 140rpx;

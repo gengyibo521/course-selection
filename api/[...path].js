@@ -1,5 +1,6 @@
 const crypto = require('crypto');
 const db = require('../lib/supabase');
+const { addRatings, ratingInput } = require('../lib/rating');
 
 const CATEGORIES = ['通识选修课', '体育课', '计算机公共课', '英语公共课'];
 const clean = (value, max = 2000) => typeof value === 'string' ? value.trim().slice(0, max) : '';
@@ -58,7 +59,7 @@ async function allCourses(includeHidden = false) {
     const question = questionMap.get(`${answer.course_id}:${answer.question_id}`); if (question) question.answers.push({ id: answer.id, content: answer.content, createdAt: answer.created_at });
   }
   for (const review of reviewRows) {
-    const course = courseMap.get(review.course_id); if (course) course.reviews.push({ id: review.id, content: review.content, source: review.source, status: review.status, createdAt: review.created_at, moderatedAt: review.moderated_at, helpful: review.helpful || 0 });
+    const course = courseMap.get(review.course_id); if (course) course.reviews.push({ id: review.id, content: review.content, source: review.source, status: review.status, createdAt: review.created_at, moderatedAt: review.moderated_at, helpful: review.helpful || 0, overallRating: review.overall_rating, teachingRating: review.teaching_rating, valueRating: review.value_rating, recommendation: review.recommendation });
   }
   if (includeHidden) return courses;
   return courses.filter(course => statusOf(course) === 'approved').map(course => ({ ...course, reviews: course.reviews.filter(review => statusOf(review) === 'approved') }));
@@ -66,14 +67,15 @@ async function allCourses(includeHidden = false) {
 
 async function publicCoursePage(query) {
   const page = Math.max(1, Number.parseInt(query.get('page'), 10) || 1);
-  const pageSize = Math.min(24, Math.max(6, Number.parseInt(query.get('pageSize'), 10) || 12));
+  const pageSize = Math.min(500, Math.max(6, Number.parseInt(query.get('pageSize'), 10) || 12));
   const category = CATEGORIES.includes(query.get('category')) ? query.get('category') : 'all';
   const search = clean(query.get('search'), 100).toLowerCase();
-  const sort = ['reviews', 'name', 'new'].includes(query.get('sort')) ? query.get('sort') : 'reviews';
-  const approved = await allCourses();
+  const sort = ['rating', 'reviews', 'name', 'new'].includes(query.get('sort')) ? query.get('sort') : 'rating';
+  const approved = addRatings(await allCourses());
   const categoryCounts = Object.fromEntries(CATEGORIES.map(name => [name, approved.filter(course => (course.category || '通识选修课') === name).length]));
   let filtered = approved.filter(course => category === 'all' || (course.category || '通识选修课') === category);
   if (search) filtered = filtered.filter(course => `${course.name} ${course.teacher} ${course.category || '通识选修课'} ${course.reviews.map(review => review.content).join(' ')}`.toLowerCase().includes(search));
+  if (sort === 'rating') filtered.sort((a, b) => (b.rating.score ?? -1) - (a.rating.score ?? -1) || b.rating.count - a.rating.count);
   if (sort === 'reviews') filtered.sort((a, b) => b.reviews.length - a.reviews.length);
   if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name, 'zh'));
   if (sort === 'new') filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -143,10 +145,11 @@ module.exports = async (req, res) => {
       await db.insert('courses', course); return send(res, 201, { ...course, createdAt: course.created_at, reviews: [], questions: [] });
     }
     if (parts[0] === 'courses' && parts[2] === 'reviews' && req.method === 'POST') {
-      const content = clean(input.content); if (!content) return send(res, 400, { error: '请写下评价内容' });
+      const content = clean(input.content), rating = ratingInput(input); if (!content) return send(res, 400, { error: '请写下评价内容' });
+      if (!rating) return send(res, 400, { error: '请完成全部评分项' });
       const rows = await db.list('courses', `select=id,status&id=${iso(parts[1])}`); if (!rows[0] || statusOf(rows[0]) !== 'approved') return send(res, 404, { error: '课程不存在或暂不可评价' });
-      const review = { course_id: parts[1], id: crypto.randomUUID(), content, source: '同学新评价', status: (await reviewRequired()) ? 'pending' : 'approved', created_at: now(), helpful: 0 };
-      await db.insert('reviews', review); return send(res, 201, { ...review, createdAt: review.created_at });
+      const review = { course_id: parts[1], id: crypto.randomUUID(), content, overall_rating: rating.overallRating, teaching_rating: rating.teachingRating, value_rating: rating.valueRating, recommendation: rating.recommendation, source: '同学新评价', status: (await reviewRequired()) ? 'pending' : 'approved', created_at: now(), helpful: 0 };
+      await db.insert('reviews', review); return send(res, 201, { id: review.id, content: review.content, source: review.source, status: review.status, createdAt: review.created_at, helpful: 0, ...rating });
     }
     if (parts[0] === 'courses' && parts[2] === 'questions' && parts.length === 3 && req.method === 'POST') {
       const content = clean(input.content, 500); if (!content) return send(res, 400, { error: '请写下问题' });

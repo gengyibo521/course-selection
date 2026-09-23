@@ -76,6 +76,7 @@
         <view class="admin-info">
           <text class="status {{review.statusClass}}">{{review.statusText}}</text>
           <view class="review-text">{{review.content}}</view>
+          <view class="admin-sub">{{review.ratingText}}</view>
           <view class="admin-sub">{{review.source || '同学评价'}} · {{review.dateText}}</view>
         </view>
         <view class="actions">

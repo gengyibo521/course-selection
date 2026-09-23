@@ -65,6 +65,7 @@ Page({
           review.statusClass = api.courseStatus(review);
           review.statusText = api.statusText(review.status);
           review.dateText = api.formatDate(review.createdAt);
+          review.ratingText = review.overallRating ? `总体 ${review.overallRating}/5 · 教学 ${review.teachingRating}/5 · 收获 ${review.valueRating}/5 · 推荐 ${review.recommendation}/5` : '历史文字评价 · 不计入评分';
         });
       });
       this.setData({ dashboard });

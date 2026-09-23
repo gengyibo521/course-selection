@@ -6,6 +6,14 @@ Page({
     loadError: '',
     activeTab: 'reviews',
     draft: '',
+    ratingOptions: ['1 分', '2 分', '3 分', '4 分', '5 分'],
+    ratingFields: [
+      { field: 'overallRating', label: '总体评价' },
+      { field: 'teachingRating', label: '教学质量' },
+      { field: 'valueRating', label: '课程收获' },
+      { field: 'recommendation', label: '推荐意愿' }
+    ],
+    ratings: { overallRating: 4, teachingRating: 4, valueRating: 4, recommendation: 4 },
     submitting: false,
     answerDrafts: {},
     answeringQid: '',
@@ -62,6 +70,10 @@ Page({
     this.setData({ draft: event.detail.value });
   },
 
+  onRatingChange(event) {
+    this.setData({ [`ratings.${event.currentTarget.dataset.field}`]: Number(event.detail.value) });
+  },
+
   onAnswerInput(event) {
     const qid = event.currentTarget.dataset.qid;
     this.setData({ [`answerDrafts.${qid}`]: event.detail.value });
@@ -76,13 +88,15 @@ Page({
     this.setData({ submitting: true });
     try {
       if (this.data.activeTab === 'reviews') {
-        const review = await api.request(`courses/${this.courseId}/reviews`, { method: 'POST', data: { content } });
+        const scores = this.data.ratings;
+        const review = await api.request(`courses/${this.courseId}/reviews`, { method: 'POST', data: { content, overallRating: scores.overallRating + 1, teachingRating: scores.teachingRating + 1, valueRating: scores.valueRating + 1, recommendation: scores.recommendation + 1 } });
         if (review.status === 'approved') {
           const course = this.data.course;
           course.reviews.unshift(Object.assign({}, review, { dateText: api.formatDate(review.createdAt) }));
           course.reviewCount = course.reviews.length;
           this.setData({ course, draft: '' });
           this.syncToGlobal(course);
+          getApp().globalData.coursesLoaded = false;
           this.showToast('评价已发布，感谢分享！');
         } else {
           this.setData({ draft: '' });

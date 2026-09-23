@@ -5,7 +5,7 @@ Page({
     loading: true,
     heroTitleLine1: '把选课，',
     keyword: '',
-    sortOptions: ['评价最多', '课程名称', '最近收录'],
+    sortOptions: ['推荐评分', '评价最多', '课程名称', '最近收录'],
     sortIndex: 0,
     categories: [],
     activeCategory: 'all',
@@ -45,9 +45,9 @@ Page({
   async loadCourses() {
     this.setData({ loading: true });
     try {
-      const data = await api.request('courses');
+      const data = await api.request('courses?page=1&pageSize=500&sort=rating');
       const app = getApp();
-      app.globalData.courses = data.courses.map(api.decorateCourse);
+      app.globalData.courses = (data.courses || []).map(api.decorateCourse);
       app.globalData.coursesLoaded = true;
       this.courses = app.globalData.courses;
       this.render();
@@ -71,9 +71,10 @@ Page({
       return haystack.includes(keyword);
     });
 
-    if (this.data.sortIndex === 0) list = list.slice().sort((a, b) => b.reviewCount - a.reviewCount);
-    if (this.data.sortIndex === 1) list = list.slice().sort((a, b) => a.name.localeCompare(b.name, 'zh'));
-    if (this.data.sortIndex === 2) list = list.slice().sort((a, b) => b.createdAtTs - a.createdAtTs);
+    if (this.data.sortIndex === 0) list = list.slice().sort((a, b) => ((b.rating && b.rating.score) || -1) - ((a.rating && a.rating.score) || -1));
+    if (this.data.sortIndex === 1) list = list.slice().sort((a, b) => b.reviewCount - a.reviewCount);
+    if (this.data.sortIndex === 2) list = list.slice().sort((a, b) => a.name.localeCompare(b.name, 'zh'));
+    if (this.data.sortIndex === 3) list = list.slice().sort((a, b) => b.createdAtTs - a.createdAtTs);
 
     const counts = { '通识选修课': 0, '体育课': 0, '计算机公共课': 0, '英语公共课': 0 };
     courses.forEach(course => { counts[api.courseCategory(course)] += 1; });

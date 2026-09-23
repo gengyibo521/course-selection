@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { randomUUID } = require('crypto');
+const { addRatings, ratingInput } = require('../lib/rating');
 
 const root = path.join(__dirname, '..');
 const dataFile = path.join(root, 'data', 'courses.json');
@@ -21,14 +22,15 @@ function reviewRequired(db) { return db.settings?.reviewRequired !== false; }
 function requireAdmin(req, res) { const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, ''); if (!sessions.has(token)) { json(res, 401, { error: '请先以管理员身份登录' }); return false; } return true; }
 function publicCourses(db, params = {}) {
   const page = Math.max(1, Number.parseInt(params.page, 10) || 1);
-  const pageSize = Math.min(24, Math.max(6, Number.parseInt(params.pageSize, 10) || 12));
+  const pageSize = Math.min(500, Math.max(6, Number.parseInt(params.pageSize, 10) || 12));
   const category = COURSE_CATEGORIES.includes(params.category) ? params.category : 'all';
   const query = clean(params.search, 100).toLowerCase();
-  const sort = ['reviews', 'name', 'new'].includes(params.sort) ? params.sort : 'reviews';
-  const approved = db.courses.filter(c => statusOf(c) === 'approved').map(c => ({ ...c, reviews: (c.reviews || []).filter(r => statusOf(r) === 'approved') }));
+  const sort = ['rating', 'reviews', 'name', 'new'].includes(params.sort) ? params.sort : 'rating';
+  const approved = addRatings(db.courses.filter(c => statusOf(c) === 'approved').map(c => ({ ...c, reviews: (c.reviews || []).filter(r => statusOf(r) === 'approved') })));
   const categoryCounts = Object.fromEntries(COURSE_CATEGORIES.map(name => [name, approved.filter(c => (c.category || '通识选修课') === name).length]));
   let filtered = approved.filter(c => (category === 'all' || (c.category || '通识选修课') === category));
   if (query) filtered = filtered.filter(c => `${c.name} ${c.teacher} ${c.category || '通识选修课'} ${c.reviews.map(r => r.content).join(' ')}`.toLowerCase().includes(query));
+  if (sort === 'rating') filtered.sort((a, b) => (b.rating.score ?? -1) - (a.rating.score ?? -1) || b.rating.count - a.rating.count);
   if (sort === 'reviews') filtered.sort((a, b) => b.reviews.length - a.reviews.length);
   if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name, 'zh'));
   if (sort === 'new') filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -81,9 +83,10 @@ const server = http.createServer(async (req, res) => {
     const questionMatch = url.pathname.match(/^\/api\/courses\/([^/]+)\/questions$/);
     const answerMatch = url.pathname.match(/^\/api\/courses\/([^/]+)\/questions\/([^/]+)\/answers$/);
     if (reviewMatch && req.method === 'POST') {
-      const input = await body(req), content = clean(input.content); if (!content) return json(res,400,{error:'请写下评价内容'});
+      const input = await body(req), content = clean(input.content), rating = ratingInput(input); if (!content) return json(res,400,{error:'请写下评价内容'});
+      if (!rating) return json(res,400,{error:'请完成全部评分项'});
       const db=readData(), c=db.courses.find(x=>x.id===reviewMatch[1] && statusOf(x)==='approved'); if (!c) return json(res,404,{error:'课程不存在或暂不可评价'});
-      const item={id:randomUUID(),content,source:'同学新评价',status:reviewRequired(db)?'pending':'approved',createdAt:new Date().toISOString(),helpful:0}; c.reviews.unshift(item); writeData(db); return json(res,201,item);
+      const item={id:randomUUID(),content,...rating,source:'同学新评价',status:reviewRequired(db)?'pending':'approved',createdAt:new Date().toISOString(),helpful:0}; c.reviews.unshift(item); writeData(db); return json(res,201,item);
     }
     if (questionMatch && req.method === 'POST') {
       const input=await body(req), content=clean(input.content,500); if(!content)return json(res,400,{error:'请写下问题'});
@@ -100,4 +103,5 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'}); fs.createReadStream(file).pipe(res);
   } catch (err) { json(res, 500, { error: err.message || '服务器错误' }); }
 });
-server.listen(process.env.PORT || 3000, () => console.log('课程选课地图：http://localhost:3000'));
+const port = process.env.PORT || 3000;
+server.listen(port, () => console.log(`课程选课地图：http://localhost:${port}`));

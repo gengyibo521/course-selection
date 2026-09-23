@@ -195,6 +195,9 @@
   letter-spacing: -1rpx;
 }
 .teacher { color: #62767b; font-size: 24rpx; margin: 12rpx 0 0; }
+.rating-line { display: flex; flex-wrap: wrap; gap: 8rpx 14rpx; align-items: baseline; margin-top: 18rpx; color: #62767b; font-size: 21rpx; }
+.rating-value { color: #f4774e; font-size: 28rpx; font-weight: 700; }
+.rank-text { color: #0d5b73; font-weight: 700; }
 .course-bottom {
   border-top: 1rpx solid #e3e8e4;
   margin-top: 24rpx;

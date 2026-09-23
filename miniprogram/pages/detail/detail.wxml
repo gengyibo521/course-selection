@@ -4,6 +4,7 @@
     <view style="margin-top: 12rpx;"><text class="category-tag">{{course.categoryText}}</text></view>
     <view class="course-title">{{course.name}}</view>
     <view class="detail-meta">任课教师：{{course.teacher}}　·　已收录 {{course.reviewCount}} 条评价</view>
+    <view class="detail-rating"><text class="rating-value">{{course.ratingText}}</text><text>{{course.ratingMeta}}</text><text wx:if="{{course.rankText}}" class="rank-text">{{course.rankText}}</text></view>
   </view>
 
   <view class="tabs">
@@ -14,6 +15,11 @@
   <!-- 发布区 -->
   <view class="contribute">
     <view class="contribute-title">{{activeTab === 'reviews' ? '留下课程评价' : '发起一个问题'}}</view>
+    <view wx:if="{{activeTab === 'reviews'}}" class="rating-grid">
+      <view wx:for="{{ratingFields}}" wx:key="field" class="rating-field">
+        <text>{{item.label}}</text><picker range="{{ratingOptions}}" value="{{ratings[item.field]}}" bindchange="onRatingChange" data-field="{{item.field}}"><view>{{ratingOptions[ratings[item.field]]}} ▾</view></picker>
+      </view>
+    </view>
     <textarea class="contribute-input" value="{{draft}}" maxlength="{{activeTab === 'reviews' ? 2000 : 500}}" auto-height
       placeholder="{{activeTab === 'reviews' ? '可以分享考核方式、点名情况、作业量与个人感受…' : '例如：这门课期末考核是什么形式？'}}"
       bindinput="onDraftInput" />
@@ -27,7 +33,7 @@
     <view wx:if="{{!course.reviews.length}}" class="empty">还没有评价，写下你修读后的体验吧。</view>
     <view wx:for="{{course.reviews}}" wx:key="id" class="review">
       <view class="review-head">
-        <text>{{item.source || '同学评价'}}</text>
+        <text>{{item.source || '同学评价'}}{{item.overallRating ? ' · 总体 ' + item.overallRating + '/5' : ''}}</text>
         <text>{{item.dateText}}</text>
       </view>
       <view class="review-content">{{item.content}}</view>

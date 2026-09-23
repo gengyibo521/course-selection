@@ -71,6 +71,7 @@
       </view>
       <view class="course-name">{{item.name}}</view>
       <view class="teacher">任课教师：{{item.teacher}}</view>
+      <view class="rating-line"><text class="rating-value">{{item.ratingText}}</text><text>{{item.ratingMeta}}</text><text wx:if="{{item.rankText}}" class="rank-text">{{item.rankText}}</text></view>
       <view class="course-bottom">
         <text>{{item.questionCount ? item.questionCount + ' 个讨论' : '等待第一条提问'}}</text>
         <text class="look">查看经验</text>

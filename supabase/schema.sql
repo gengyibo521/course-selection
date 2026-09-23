@@ -11,6 +11,10 @@ create table if not exists reviews (
   created_at timestamptz not null default now(), moderated_at timestamptz, helpful integer not null default 0,
   primary key (course_id, id)
 );
+alter table reviews add column if not exists overall_rating smallint check (overall_rating between 1 and 5);
+alter table reviews add column if not exists teaching_rating smallint check (teaching_rating between 1 and 5);
+alter table reviews add column if not exists value_rating smallint check (value_rating between 1 and 5);
+alter table reviews add column if not exists recommendation smallint check (recommendation between 1 and 5);
 create table if not exists questions (
   course_id text not null references courses(id) on delete cascade, id text not null, content text not null,
   created_at timestamptz not null default now(), primary key (course_id, id)

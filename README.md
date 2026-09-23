@@ -14,7 +14,8 @@ npm start
 
 ## 已实现功能
 
-- 按课程名、教师名与评价内容搜索；支持按评价数量、名称或收录时间排序。
+- 按课程名、教师名与评价内容搜索；支持按推荐评分、评价数量、名称或收录时间排序。
+- 新评价包含总体评价、教学质量、课程收获和推荐意愿四项 1～5 分评分；课程按分类进行贝叶斯加权排名。
 - 查看每门课程的历史评价和提问/回答。
 - 发布课程评价、提问及问题回答。
 - 收录新的课程和任课教师。
@@ -37,6 +38,10 @@ npx supabase functions deploy api --project-ref hfimjntwnfvlhrvxctmd --no-verify
 | `ADMIN_SESSION_SECRET` | 会话令牌签名密钥（至少 32 位随机字符串） |
 
 数据库建表脚本见 [`supabase/schema.sql`](supabase/schema.sql)，数据表为 `courses`、`reviews`、`questions`、`answers` 和单行 `settings`。
+
+评分采用固定、可解释的规则，不调用大模型：单条评价按总体评价 60%、教学质量 20%、课程收获 10%、推荐意愿 10% 换算为百分制；课程推荐分以所属分类的平均分为先验，先验权重为 8。至少有 5 条已公开且评分完整的评价后才显示正式分类名次。历史纯文字评价继续展示，但不参与量化评分。
+
+已有数据库升级时，需再次在 SQL Editor 执行 [`supabase/schema.sql`](supabase/schema.sql) 中的 `alter table reviews add column if not exists ...` 语句，再部署 Edge Function。
 
 **注意**：早期的 Vercel 部署（`course-selection-orcin.vercel.app`）已暂停，不再是生产后端；`api/[...path].js` 与 `vercel.json` 仅作为 Edge Function 移植来源保留。不要在未确定架构前恢复 Vercel 部署。
 
