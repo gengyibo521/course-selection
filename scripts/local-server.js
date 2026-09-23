@@ -20,7 +20,7 @@ function statusOf(item) { return ['pending', 'approved', 'hidden'].includes(item
 function reviewRequired(db) { return db.settings?.reviewRequired !== false; }
 function requireAdmin(req, res) { const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, ''); if (!sessions.has(token)) { json(res, 401, { error: '请先以管理员身份登录' }); return false; } return true; }
 function publicCourses(db) { return { courses: db.courses.filter(c => statusOf(c) === 'approved').map(c => ({ ...c, reviews: (c.reviews || []).filter(r => statusOf(r) === 'approved') })) }; }
-function dashboard(db) { return { courses: db.courses, settings: { reviewRequired: reviewRequired(db) }, summary: { pendingCourses: db.courses.filter(c => statusOf(c) === 'pending').length, pendingReviews: db.courses.reduce((n, c) => n + (c.reviews || []).filter(r => statusOf(r) === 'pending').length, 0) } }; }
+function dashboard(db, offset=0, limit=30) { const courses=db.courses.slice(offset,offset+limit); return { courses, settings: { reviewRequired: reviewRequired(db) }, summary: { pendingCourses: db.courses.filter(c => statusOf(c) === 'pending').length, pendingReviews: db.courses.reduce((n, c) => n + (c.reviews || []).filter(r => statusOf(r) === 'pending').length, 0) }, page: { offset, limit, total: db.courses.length } }; }
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
@@ -32,7 +32,7 @@ const server = http.createServer(async (req, res) => {
       const token = randomUUID(); sessions.add(token); return json(res, 200, { token, user: '管理员' });
     }
     if (url.pathname === '/api/admin/logout' && req.method === 'POST') { const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, ''); sessions.delete(token); return json(res, 200, { ok: true }); }
-    if (url.pathname === '/api/admin/dashboard' && req.method === 'GET') { if (!requireAdmin(req, res)) return; return json(res, 200, dashboard(readData())); }
+    if (url.pathname === '/api/admin/dashboard' && req.method === 'GET') { if (!requireAdmin(req, res)) return; const offset=Math.max(0,Number.parseInt(url.searchParams.get('offset'),10)||0); return json(res, 200, dashboard(readData(),offset)); }
     if (url.pathname === '/api/admin/settings' && ['PATCH', 'PUT'].includes(req.method)) {
       if (!requireAdmin(req, res)) return;
       const input = await body(req); if (typeof input.reviewRequired !== 'boolean') return json(res, 400, { error: '无效的审核模式设置' });

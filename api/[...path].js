@@ -69,13 +69,29 @@ async function reviewRequired() {
   return settings[0]?.review_required !== false;
 }
 
-async function dashboard() {
-  const courses = await allCourses(true);
-  const required = await reviewRequired();
-  return { courses, settings: { reviewRequired: required }, summary: {
-    pendingCourses: courses.filter(course => statusOf(course) === 'pending').length,
-    pendingReviews: courses.reduce((count, course) => count + course.reviews.filter(review => statusOf(review) === 'pending').length, 0)
-  }};
+async function dashboard(offset = 0, limit = 30) {
+  const [courseRows, reviewRows, required] = await Promise.all([
+    db.listAll('courses', 'select=id,name,teacher,category,status,created_at,moderated_at,imported&order=created_at.desc'),
+    db.listAll('reviews', 'select=course_id,status'),
+    reviewRequired()
+  ]);
+  const page = courseRows.slice(offset, offset + limit).map(row => ({
+    id: row.id, name: row.name, teacher: row.teacher, category: row.category, status: row.status,
+    createdAt: row.created_at, moderatedAt: row.moderated_at, imported: row.imported, reviews: []
+  }));
+  const pageMap = new Map(page.map(course => [course.id, course]));
+  if (page.length) {
+    const ids = page.map(course => course.id).join(',');
+    const pageReviews = await db.listAll('reviews', `select=course_id,id,content,source,status,created_at,moderated_at,helpful&course_id=in.(${ids})&order=created_at.desc`);
+    for (const review of pageReviews) {
+      const course = pageMap.get(review.course_id);
+      if (course) course.reviews.push({ id: review.id, content: review.content, source: review.source, status: review.status, createdAt: review.created_at, moderatedAt: review.moderated_at, helpful: review.helpful || 0 });
+    }
+  }
+  return { courses: page, settings: { reviewRequired: required }, summary: {
+    pendingCourses: courseRows.filter(course => statusOf(course) === 'pending').length,
+    pendingReviews: reviewRows.filter(review => statusOf(review) === 'pending').length
+  }, page: { offset, limit, total: courseRows.length } };
 }
 
 module.exports = async (req, res) => {
@@ -95,7 +111,9 @@ module.exports = async (req, res) => {
     if (parts.join('/') === 'admin/logout' && req.method === 'POST') return send(res, 200, { ok: true });
     if (parts.join('/') === 'admin/dashboard' && req.method === 'GET') {
       if (!requireAdmin(req)) return send(res, 401, { error: '请先以管理员身份登录' });
-      return send(res, 200, await dashboard());
+      const url = new URL(req.url, 'http://localhost');
+      const offset = Math.max(0, Number.parseInt(url.searchParams.get('offset'), 10) || 0);
+      return send(res, 200, await dashboard(offset));
     }
     if (parts.join('/') === 'admin/settings' && req.method === 'PATCH') {
       if (!requireAdmin(req)) return send(res, 401, { error: '请先以管理员身份登录' });

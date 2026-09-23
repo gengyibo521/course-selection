@@ -105,6 +105,31 @@ async function allCourses(db, includeHidden = false) {
   return courses.filter(course => statusOf(course) === 'approved').map(course => ({ ...course, reviews: course.reviews.filter(review => statusOf(review) === 'approved') }));
 }
 
+async function dashboard(db, offset = 0, limit = 30) {
+  const [courseRows, reviewRows, settings] = await Promise.all([
+    db.listAll('courses', 'select=id,name,teacher,category,status,created_at,moderated_at,imported&order=created_at.desc'),
+    db.listAll('reviews', 'select=course_id,status'),
+    db.list('settings', 'select=review_required&id=eq.singleton')
+  ]);
+  const page = courseRows.slice(offset, offset + limit).map(row => ({
+    id: row.id, name: row.name, teacher: row.teacher, category: row.category, status: row.status,
+    createdAt: row.created_at, moderatedAt: row.moderated_at, imported: row.imported, reviews: []
+  }));
+  const pageMap = new Map(page.map(course => [course.id, course]));
+  if (page.length) {
+    const ids = page.map(course => course.id).join(',');
+    const pageReviews = await db.listAll('reviews', `select=course_id,id,content,source,status,created_at,moderated_at,helpful&course_id=in.(${ids})&order=created_at.desc`);
+    for (const review of pageReviews) {
+      const course = pageMap.get(review.course_id);
+      if (course) course.reviews.push({ id: review.id, content: review.content, source: review.source, status: review.status, createdAt: review.created_at, moderatedAt: review.moderated_at, helpful: review.helpful || 0 });
+    }
+  }
+  return { courses: page, settings: { reviewRequired: settings[0]?.review_required !== false }, summary: {
+    pendingCourses: courseRows.filter(course => statusOf(course) === 'pending').length,
+    pendingReviews: reviewRows.filter(review => statusOf(review) === 'pending').length
+  }, page: { offset, limit, total: courseRows.length } };
+}
+
 const json = (status, data) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', ...CORS_HEADERS } });
 
 Deno.serve(async (req) => {
@@ -135,13 +160,8 @@ Deno.serve(async (req) => {
     if (parts.join('/') === 'admin/logout' && req.method === 'POST') return json(200, { ok: true });
     if (parts.join('/') === 'admin/dashboard' && req.method === 'GET') {
       if (!await verifyAdmin(req.headers.get('authorization'), Deno.env.get('ADMIN_SESSION_SECRET'))) return json(401, { error: '请先以管理员身份登录' });
-      const courses = await allCourses(db, true);
-      const settings = await db.list('settings', 'select=review_required&id=eq.singleton');
-      const required = settings[0]?.review_required !== false;
-      return json(200, { courses, settings: { reviewRequired: required }, summary: {
-        pendingCourses: courses.filter(course => statusOf(course) === 'pending').length,
-        pendingReviews: courses.reduce((count, course) => count + course.reviews.filter(review => statusOf(review) === 'pending').length, 0)
-      }});
+        const offset = Math.max(0, Number.parseInt(url.searchParams.get('offset') || '0', 10) || 0);
+        return json(200, await dashboard(db, offset));
     }
     if (parts.join('/') === 'admin/settings' && ['PATCH', 'PUT'].includes(req.method)) {
       if (!await verifyAdmin(req.headers.get('authorization'), Deno.env.get('ADMIN_SESSION_SECRET'))) return json(401, { error: '请先以管理员身份登录' });
