@@ -19,13 +19,28 @@ function clean(value, max=2000) { return typeof value === 'string' ? value.trim(
 function statusOf(item) { return ['pending', 'approved', 'hidden'].includes(item.status) ? item.status : 'approved'; }
 function reviewRequired(db) { return db.settings?.reviewRequired !== false; }
 function requireAdmin(req, res) { const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, ''); if (!sessions.has(token)) { json(res, 401, { error: '请先以管理员身份登录' }); return false; } return true; }
-function publicCourses(db) { return { courses: db.courses.filter(c => statusOf(c) === 'approved').map(c => ({ ...c, reviews: (c.reviews || []).filter(r => statusOf(r) === 'approved') })) }; }
+function publicCourses(db, params = {}) {
+  const page = Math.max(1, Number.parseInt(params.page, 10) || 1);
+  const pageSize = Math.min(24, Math.max(6, Number.parseInt(params.pageSize, 10) || 12));
+  const category = COURSE_CATEGORIES.includes(params.category) ? params.category : 'all';
+  const query = clean(params.search, 100).toLowerCase();
+  const sort = ['reviews', 'name', 'new'].includes(params.sort) ? params.sort : 'reviews';
+  const approved = db.courses.filter(c => statusOf(c) === 'approved').map(c => ({ ...c, reviews: (c.reviews || []).filter(r => statusOf(r) === 'approved') }));
+  const categoryCounts = Object.fromEntries(COURSE_CATEGORIES.map(name => [name, approved.filter(c => (c.category || '通识选修课') === name).length]));
+  let filtered = approved.filter(c => (category === 'all' || (c.category || '通识选修课') === category));
+  if (query) filtered = filtered.filter(c => `${c.name} ${c.teacher} ${c.category || '通识选修课'} ${c.reviews.map(r => r.content).join(' ')}`.toLowerCase().includes(query));
+  if (sort === 'reviews') filtered.sort((a, b) => b.reviews.length - a.reviews.length);
+  if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name, 'zh'));
+  if (sort === 'new') filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  const total = filtered.length, totalPages = Math.max(1, Math.ceil(total / pageSize)), safePage = Math.min(page, totalPages);
+  return { courses: filtered.slice((safePage - 1) * pageSize, safePage * pageSize), pagination: { page: safePage, pageSize, total, totalPages }, stats: { totalCourses: approved.length, totalReviews: approved.reduce((n, c) => n + c.reviews.length, 0), categoryCounts } };
+}
 function dashboard(db) { return { courses: db.courses, settings: { reviewRequired: reviewRequired(db) }, summary: { pendingCourses: db.courses.filter(c => statusOf(c) === 'pending').length, pendingReviews: db.courses.reduce((n, c) => n + (c.reviews || []).filter(r => statusOf(r) === 'pending').length, 0) } }; }
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   try {
-    if (url.pathname === '/api/courses' && req.method === 'GET') return json(res, 200, publicCourses(readData()));
+    if (url.pathname === '/api/courses' && req.method === 'GET') return json(res, 200, publicCourses(readData(), Object.fromEntries(url.searchParams)));
     if (url.pathname === '/api/admin/login' && req.method === 'POST') {
       const input = await body(req);
       if (clean(input.account, 50) !== ADMIN_ACCOUNT || input.password !== ADMIN_PASSWORD) return json(res, 401, { error: '账号或密码错误' });

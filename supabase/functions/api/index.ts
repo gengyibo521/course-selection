@@ -105,6 +105,23 @@ async function allCourses(db, includeHidden = false) {
   return courses.filter(course => statusOf(course) === 'approved').map(course => ({ ...course, reviews: course.reviews.filter(review => statusOf(review) === 'approved') }));
 }
 
+async function publicCoursePage(db, query) {
+  const page = Math.max(1, Number.parseInt(query.get('page'), 10) || 1);
+  const pageSize = Math.min(24, Math.max(6, Number.parseInt(query.get('pageSize'), 10) || 12));
+  const category = CATEGORIES.includes(query.get('category')) ? query.get('category') : 'all';
+  const search = clean(query.get('search'), 100).toLowerCase();
+  const sort = ['reviews', 'name', 'new'].includes(query.get('sort')) ? query.get('sort') : 'reviews';
+  const approved = await allCourses(db);
+  const categoryCounts = Object.fromEntries(CATEGORIES.map(name => [name, approved.filter(course => (course.category || '通识选修课') === name).length]));
+  let filtered = approved.filter(course => category === 'all' || (course.category || '通识选修课') === category);
+  if (search) filtered = filtered.filter(course => `${course.name} ${course.teacher} ${course.category || '通识选修课'} ${course.reviews.map(review => review.content).join(' ')}`.toLowerCase().includes(search));
+  if (sort === 'reviews') filtered.sort((a, b) => b.reviews.length - a.reviews.length);
+  if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name, 'zh'));
+  if (sort === 'new') filtered.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  const total = filtered.length, totalPages = Math.max(1, Math.ceil(total / pageSize)), safePage = Math.min(page, totalPages);
+  return { courses: filtered.slice((safePage - 1) * pageSize, safePage * pageSize), pagination: { page: safePage, pageSize, total, totalPages }, stats: { totalCourses: approved.length, totalReviews: approved.reduce((count, course) => count + course.reviews.length, 0), categoryCounts } };
+}
+
 const json = (status, data) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', ...CORS_HEADERS } });
 
 Deno.serve(async (req) => {
@@ -120,7 +137,7 @@ Deno.serve(async (req) => {
     // wx.request 不支持 PATCH，管理端更新统一使用 PUT（同时保留 PATCH 兼容网页版）
     const input = ['POST', 'PATCH', 'PUT'].includes(req.method) ? await req.json().catch(() => { throw new Error('请求内容格式不正确'); }) : {};
 
-    if (parts.join('/') === 'courses' && req.method === 'GET') return json(200, { courses: await allCourses(db) });
+    if (parts.join('/') === 'courses' && req.method === 'GET') return json(200, await publicCoursePage(db, new URL(req.url).searchParams));
     if (parts.join('/') === 'admin/login' && req.method === 'POST') {
       const account = Deno.env.get('ADMIN_ACCOUNT') || 'admin';
       const password = Deno.env.get('ADMIN_PASSWORD');

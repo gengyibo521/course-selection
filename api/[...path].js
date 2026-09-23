@@ -64,6 +64,23 @@ async function allCourses(includeHidden = false) {
   return courses.filter(course => statusOf(course) === 'approved').map(course => ({ ...course, reviews: course.reviews.filter(review => statusOf(review) === 'approved') }));
 }
 
+async function publicCoursePage(query) {
+  const page = Math.max(1, Number.parseInt(query.get('page'), 10) || 1);
+  const pageSize = Math.min(24, Math.max(6, Number.parseInt(query.get('pageSize'), 10) || 12));
+  const category = CATEGORIES.includes(query.get('category')) ? query.get('category') : 'all';
+  const search = clean(query.get('search'), 100).toLowerCase();
+  const sort = ['reviews', 'name', 'new'].includes(query.get('sort')) ? query.get('sort') : 'reviews';
+  const approved = await allCourses();
+  const categoryCounts = Object.fromEntries(CATEGORIES.map(name => [name, approved.filter(course => (course.category || '通识选修课') === name).length]));
+  let filtered = approved.filter(course => category === 'all' || (course.category || '通识选修课') === category);
+  if (search) filtered = filtered.filter(course => `${course.name} ${course.teacher} ${course.category || '通识选修课'} ${course.reviews.map(review => review.content).join(' ')}`.toLowerCase().includes(search));
+  if (sort === 'reviews') filtered.sort((a, b) => b.reviews.length - a.reviews.length);
+  if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name, 'zh'));
+  if (sort === 'new') filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  const total = filtered.length, totalPages = Math.max(1, Math.ceil(total / pageSize)), safePage = Math.min(page, totalPages);
+  return { courses: filtered.slice((safePage - 1) * pageSize, safePage * pageSize), pagination: { page: safePage, pageSize, total, totalPages }, stats: { totalCourses: approved.length, totalReviews: approved.reduce((count, course) => count + course.reviews.length, 0), categoryCounts } };
+}
+
 async function reviewRequired() {
   const settings = await db.list('settings', 'select=review_required&id=eq.singleton');
   return settings[0]?.review_required !== false;
@@ -85,7 +102,7 @@ module.exports = async (req, res) => {
     const parts = pathname.split('/').filter(Boolean).map(decodeURIComponent);
     const input = ['POST', 'PATCH'].includes(req.method) ? readBody(req) : {};
 
-    if (parts.join('/') === 'courses' && req.method === 'GET') return send(res, 200, { courses: await allCourses() });
+    if (parts.join('/') === 'courses' && req.method === 'GET') return send(res, 200, await publicCoursePage(new URL(req.url, 'http://localhost').searchParams));
     if (parts.join('/') === 'admin/login' && req.method === 'POST') {
       const account = process.env.ADMIN_ACCOUNT || 'admin', password = process.env.ADMIN_PASSWORD;
       if (!password) return send(res, 503, { error: '管理员账户尚未配置' });
