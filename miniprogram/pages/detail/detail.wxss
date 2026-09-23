@@ -1,0 +1,97 @@
+.page { padding-bottom: 60rpx; }
+
+.detail-head {
+  padding: 34rpx 30rpx 28rpx;
+  border-bottom: 1rpx solid #c9d5d1;
+}
+.course-title {
+  margin-top: 16rpx;
+  font-size: 52rpx;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -1rpx;
+}
+.detail-meta { color: #62767b; margin-top: 12rpx; font-size: 26rpx; }
+
+.tabs {
+  display: flex;
+  gap: 40rpx;
+  border-bottom: 1rpx solid #c9d5d1;
+  margin-top: 10rpx;
+  padding: 0 30rpx;
+}
+.tab {
+  padding: 20rpx 4rpx;
+  color: #62767b;
+  font-size: 28rpx;
+  font-weight: 600;
+  border-bottom: 4rpx solid transparent;
+}
+.tab.active { color: #0d5b73; border-bottom-color: #0d5b73; }
+
+.contribute {
+  margin: 26rpx 30rpx;
+  background: #dff2ed;
+  padding: 26rpx;
+}
+.contribute-title { font-weight: 700; margin-bottom: 16rpx; }
+.contribute-input {
+  width: 100%;
+  min-height: 140rpx;
+  background: #fffefa;
+  border: 1rpx solid #c9d5d1;
+  padding: 18rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+.contribute-btn { margin-top: 20rpx; }
+
+.review { border-bottom: 1rpx solid #c9d5d1; padding: 28rpx 30rpx; }
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  color: #62767b;
+  font-size: 22rpx;
+  margin-bottom: 12rpx;
+}
+.review-content { white-space: pre-line; font-size: 28rpx; }
+
+.question {
+  margin: 22rpx 30rpx 0;
+  background: #fafbf7;
+  padding: 26rpx;
+  border: 1rpx solid #e0e8e2;
+}
+.question-content { font-size: 28rpx; }
+.q-mark { font-weight: 700; }
+.answer {
+  margin: 22rpx 0 0 24rpx;
+  padding-left: 22rpx;
+  border-left: 4rpx solid #f4774e;
+  font-size: 26rpx;
+}
+.a-mark { font-weight: 700; }
+.answer-form { display: flex; gap: 14rpx; margin-top: 24rpx; align-items: center; }
+.answer-input {
+  flex: 1;
+  min-width: 0;
+  height: 76rpx;
+  border: 1rpx solid #c9d5d1;
+  background: #fffefa;
+  padding: 0 18rpx;
+  font-size: 26rpx;
+  box-sizing: border-box;
+}
+.answer-btn {
+  flex: none;
+  background: #162b34;
+  color: #fff;
+  font-size: 24rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 0;
+  line-height: 1.8;
+}
+.answer-btn[disabled] { opacity: .6; color: #fff; background: #162b34; }
+
+.empty { text-align: center; padding: 80rpx 30rpx; color: #62767b; }
+.loading-tip { text-align: center; padding: 120rpx 30rpx; color: #62767b; }

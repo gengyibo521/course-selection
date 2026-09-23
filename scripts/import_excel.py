@@ -1,6 +1,7 @@
 ﻿import openpyxl, json, re
 from pathlib import Path
-src=next(Path('.').glob('*.xlsx'))
+ROOT = Path(__file__).resolve().parents[1]
+src = next((ROOT / '原始资料').glob('*.xlsx'))
 wb=openpyxl.load_workbook(src,data_only=True)
 ws=wb['Sheet1']
 now='2026-09-22T00:00:00.000Z'
@@ -19,5 +20,5 @@ for row in ws.iter_rows(min_row=3, values_only=True):
       'questions': [{'id':f'import-q-{len(courses)+1}', 'content':str(questions).strip(), 'answers':[], 'createdAt':now}] if questions and str(questions).strip() else [],
       'createdAt':now, 'imported':True
     })
-Path('data/courses.json').write_text(json.dumps({'courses':courses}, ensure_ascii=False,indent=2),encoding='utf-8')
+(ROOT / 'data' / 'courses.json').write_text(json.dumps({'courses':courses}, ensure_ascii=False,indent=2),encoding='utf-8')
 print(f'Imported {len(courses)} courses, {sum(len(c["reviews"]) for c in courses)} review entries.')

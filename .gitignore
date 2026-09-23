@@ -3,4 +3,6 @@
 .vercel
 node_modules
 密码.txt
+微信开发ID.txt
 ~$*.xlsx
+supabase/.temp/

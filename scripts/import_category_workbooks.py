@@ -20,6 +20,7 @@ WORKBOOKS = {
     '体育课.xlsx': '体育课',
     '英语公共课.xlsx': '英语公共课',
 }
+SOURCES_DIR = ROOT / '原始资料'
 
 
 def text(value, default=''):
@@ -52,7 +53,7 @@ def main():
     report = {}
 
     for filename, category in WORKBOOKS.items():
-        source = ROOT / filename
+        source = SOURCES_DIR / filename
         if not source.exists():
             raise FileNotFoundError(f'找不到导入文件：{source}')
         book = openpyxl.load_workbook(source, data_only=True, read_only=True)

@@ -1,6 +1,6 @@
 # 选课地图
 
-一个将同学课程评价整理为可查询、可持续补充的网站。项目既可在本地使用 JSON 数据运行，也可部署为 Vercel + Supabase 的完整交互网站。
+一个将同学课程评价整理为可查询、可持续补充的应用。包含响应式网页端与微信小程序端，生产环境后端为 Supabase Edge Function + PostgreSQL，本地可用零依赖 Node 服务器以 JSON 数据运行。
 
 ## 启动
 
@@ -20,7 +20,31 @@ npm start
 - 收录新的课程和任课教师。
 - 本地运行时，所有信息持久化保存在本地 [`data/courses.json`](data/courses.json)。
 
-## Vercel + Supabase 部署
+## 生产架构（Supabase Edge Function）
+
+线上 API 部署为 Supabase Edge Function：`https://hfimjntwnfvlhrvxctmd.supabase.co/functions/v1/api`，源码在 [`supabase/functions/api/index.ts`](supabase/functions/api/index.ts)（由 [`api/[...path].js`](api/[...path].js) 移植的 Deno 版本，路由与 JSON 契约一致）。部署命令：
+
+```bash
+npx supabase functions deploy api --project-ref hfimjntwnfvlhrvxctmd --no-verify-jwt
+```
+
+需要环境变量 `SUPABASE_ACCESS_TOKEN`。Edge Function 运行时会自动注入 `SUPABASE_URL` 与 `SUPABASE_SERVICE_ROLE_KEY`，只需手动设置以下密钥（`npx supabase secrets set`）：
+
+| 密钥 | 用途 |
+| --- | --- |
+| `ADMIN_ACCOUNT` | 管理员账号 |
+| `ADMIN_PASSWORD` | 管理员密码 |
+| `ADMIN_SESSION_SECRET` | 会话令牌签名密钥（至少 32 位随机字符串） |
+
+数据库建表脚本见 [`supabase/schema.sql`](supabase/schema.sql)，数据表为 `courses`、`reviews`、`questions`、`answers` 和单行 `settings`。
+
+**注意**：早期的 Vercel 部署（`course-selection-orcin.vercel.app`）已暂停，不再是生产后端；`api/[...path].js` 与 `vercel.json` 仅作为 Edge Function 移植来源保留。不要在未确定架构前恢复 Vercel 部署。
+
+## 微信小程序
+
+`miniprogram/` 为微信小程序端，数据同样来自上述 Edge Function（见 [`miniprogram/utils/api.js`](miniprogram/utils/api.js) 的 `BASE_URL`）。用微信开发者工具导入 `miniprogram/` 目录即可预览。
+
+## Vercel + Supabase 部署（旧方案，已暂停）
 
 线上版使用 Vercel 承载网页与 API，使用 Supabase PostgreSQL 保存课程、评价、问答和审核设置。不要将 Supabase 的 `service_role` 密钥放入前端代码或提交到 GitHub。
 
@@ -70,21 +94,39 @@ node scripts/migrate_to_supabase.js
 
 ## 数据导入
 
-当前已从 [`选课.xlsx`](选课.xlsx) 导入 260 门课程与 575 条评价。若 Excel 更新并需要**重新全量导入**，运行：
+课程目录源数据（5 个 xlsx 工作簿）与本地敏感文件（`密码.txt`、`微信开发ID.txt`）统一存放在 [`原始资料/`](原始资料/) 目录。当前收录 401 门课程：260 门通识选修课、84 门体育课、30 门计算机公共课、27 门英语公共课，以及 1200+ 条评价。
+
+全量初始化导入（**破坏性**，会替换整个 `data/courses.json`）：
 
 ```bash
 python scripts/import_excel.py
 ```
 
-注意：该命令会重新生成 `data/courses.json`，因此会覆盖网站上后续新增的课程、评价与问答。建议执行前先备份此文件。
+注意：该命令会重新生成 `data/courses.json`，因此会覆盖网站上后续新增的课程、评价与问答。分类数据合并后请勿再运行。建议执行前先备份此文件。
+
+分类增量导入（非破坏性合并，自动生成时间戳备份）：
+
+```bash
+python scripts/import_category_workbooks.py
+```
+
+它将 `计算机.xlsx` → `计算机公共课`、`体育课.xlsx` → `体育课`、`英语公共课.xlsx` → `英语公共课` 合并进现有数据库，按课程名 + 教师 + 分类去重。两个脚本都需要 Python `openpyxl`。
+
+JSON 数据迁移到 Supabase 用 [`scripts/migrate_to_supabase.js`](scripts/migrate_to_supabase.js)（upsert，可重复运行）。
 
 ## 目录说明
 
-- `scripts/local-server.js`：零依赖 Node.js 服务及本地 API
-- `api/[...path].js`：部署到 Vercel 的无状态 API
-- `lib/supabase.js`：Vercel 服务端到 Supabase 的零依赖请求封装
-- `public/`：响应式前端页面
-- `data/`：本地 JSON 数据库
-- `supabase/schema.sql`：线上数据库建表脚本
-- `scripts/migrate_to_supabase.js`：JSON 数据迁移脚本
-- `scripts/import_excel.py`：Excel 初始化导入脚本
+| 路径 | 说明 |
+| --- | --- |
+| `scripts/local-server.js` | 零依赖 Node.js 本地服务器（静态页面 + JSON API），`npm start` 入口 |
+| `api/[...path].js` | 无状态 API（Vercel Serverless 格式，现为 Edge Function 移植来源） |
+| `supabase/functions/api/index.ts` | 生产 API：Supabase Edge Function（Deno） |
+| `supabase/schema.sql` | 生产数据库建表脚本 |
+| `lib/supabase.js` | 服务端到 Supabase 的零依赖请求封装 |
+| `miniprogram/` | 微信小程序端（`pages/` 页面，`utils/api.js` 网络层） |
+| `public/` | 网页端前端（`index.html` + `app.js` + `style.css`） |
+| `data/` | 本地 JSON 数据库及导入备份（非生产数据） |
+| `scripts/import_excel.py` | Excel 全量初始化导入（破坏性） |
+| `scripts/import_category_workbooks.py` | 分类工作簿增量合并导入 |
+| `scripts/migrate_to_supabase.js` | JSON → Supabase 数据迁移脚本 |
+| `原始资料/` | 课程目录源数据（`选课.xlsx` 全量及分类工作簿）与本地敏感文件 |

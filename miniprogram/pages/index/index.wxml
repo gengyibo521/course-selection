@@ -1,0 +1,114 @@
+<view class="page">
+  <!-- 顶部简介 -->
+  <view class="hero">
+    <view class="hero-actions">
+      <view class="action-btn primary" hover-class="action-btn-pressed" bindtap="openNewCourse">＋ 收录课程</view>
+      <view class="action-btn" hover-class="action-btn-pressed" bindtap="goAdmin">管理后台</view>
+    </view>
+    <view class="kicker">SHNU STUDENT NOTES</view>
+    <view class="hero-title">{{heroTitleLine1}}</view>
+    <view class="hero-title">变成有据可循的选择。</view>
+    <view class="intro">来自同学的课程体验、作业强度与选课问答。先看真实信息，再做自己的决定。</view>
+    <view class="site-intro">
+      <view class="site-intro-mark">✦</view>
+      <view class="site-intro-body">
+        <view>欢迎各位同学分享你的课程体验，留下客观评价（不能带情绪哦）</view>
+        <view class="muted">本文档由上师大同学共同搭建，信息仅供参考。</view>
+      </view>
+    </view>
+    <view class="search-wrap">
+      <view class="search-icon">⌕</view>
+      <input class="search-input" value="{{keyword}}" placeholder="试试搜索：庄子、论文、吴雁" confirm-type="search" bindinput="onSearchInput" />
+    </view>
+    <view class="hero-note">
+      <text class="hero-note-num">{{reviewCount}}</text>
+      <text class="hero-note-label">条已收录评价</text>
+    </view>
+  </view>
+
+  <!-- 工具栏 -->
+  <view class="toolbar">
+    <view class="toolbar-title">课程目录 <text class="toolbar-count">{{courseCount}} 门课程</text></view>
+    <picker range="{{sortOptions}}" value="{{sortIndex}}" bindchange="onSortChange">
+      <view class="sort-picker">排序：{{sortOptions[sortIndex]}} ▾</view>
+    </picker>
+  </view>
+
+  <!-- 分类筛选 -->
+  <view class="category-bar">
+    <view class="category-bar-label">按课程分类浏览</view>
+    <scroll-view class="filters" scroll-x enable-flex>
+      <view class="filter {{activeCategory === 'all' ? 'active' : ''}}" bindtap="onSelectCategory" data-category="all">
+        全部课程
+      </view>
+      <view wx:for="{{categories}}" wx:key="key" class="filter {{activeCategory === item.key ? 'active' : ''}}" bindtap="onSelectCategory" data-category="{{item.key}}">
+        {{item.key}} <text class="filter-count">{{item.count}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 分类指南 -->
+  <view wx:if="{{guide}}" class="category-guide">
+    <view class="guide-rule">
+      <view class="guide-symbol">✦</view>
+      <view class="guide-rule-body">
+        <view class="guide-label">{{activeCategory}} · 选课提示</view>
+        <view class="guide-text">{{guide.rule}}</view>
+      </view>
+    </view>
+    <view class="guide-note">
+      <view class="guide-label">分享与提问说明</view>
+      <view class="guide-text">{{guide.note}}</view>
+    </view>
+  </view>
+
+  <!-- 课程列表 -->
+  <view class="course-list">
+    <view wx:for="{{filteredCourses}}" wx:key="id" class="course" bindtap="onOpenDetail" data-id="{{item.id}}">
+      <view class="course-top">
+        <text class="category-tag">{{item.categoryText}}</text>
+        <text class="count">{{item.reviewCount}} 条</text>
+      </view>
+      <view class="course-name">{{item.name}}</view>
+      <view class="teacher">任课教师：{{item.teacher}}</view>
+      <view class="course-bottom">
+        <text>{{item.questionCount ? item.questionCount + ' 个讨论' : '等待第一条提问'}}</text>
+        <text class="look">查看经验</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!filteredCourses.length && !loading}}" class="empty">
+    <view>没有找到相应的课程。</view>
+    <view class="empty-action" bindtap="openNewCourse">收录这门课</view>
+  </view>
+
+  <view class="footer">信息来自同学自发分享，仅供选课参考。请保持客观、友善与尊重。</view>
+</view>
+
+<!-- 收录课程弹层 -->
+<view wx:if="{{showNewCourse}}" class="mask" bindtap="closeNewCourse">
+  <view class="modal" catchtap="noop">
+    <view class="modal-close" bindtap="closeNewCourse">×</view>
+    <view class="kicker">CONTRIBUTE</view>
+    <view class="modal-title">收录一门课程</view>
+    <view class="modal-sub">让后来选课的同学，少一点未知。</view>
+    <view class="field">
+      <text class="field-label">课程名称</text>
+      <input class="field-input" value="{{newName}}" placeholder="例如：美学导论" maxlength="100" bindinput="onNewNameInput" />
+    </view>
+    <view class="field">
+      <text class="field-label">任课教师（可选）</text>
+      <input class="field-input" value="{{newTeacher}}" placeholder="例如：王老师" maxlength="60" bindinput="onNewTeacherInput" />
+    </view>
+    <view class="field">
+      <text class="field-label">课程分类</text>
+      <picker range="{{categoryOptions}}" value="{{newCategoryIndex}}" bindchange="onNewCategoryChange">
+        <view class="field-input picker-value">{{categoryOptions[newCategoryIndex]}} ▾</view>
+      </picker>
+    </view>
+    <button class="btn-primary" loading="{{submittingCourse}}" disabled="{{submittingCourse}}" bindtap="submitNewCourse">收录课程</button>
+  </view>
+</view>
+
+<view wx:if="{{toast}}" class="notice">{{toast}}</view>

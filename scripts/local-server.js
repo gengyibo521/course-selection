@@ -33,7 +33,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === '/api/admin/logout' && req.method === 'POST') { const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, ''); sessions.delete(token); return json(res, 200, { ok: true }); }
     if (url.pathname === '/api/admin/dashboard' && req.method === 'GET') { if (!requireAdmin(req, res)) return; return json(res, 200, dashboard(readData())); }
-    if (url.pathname === '/api/admin/settings' && req.method === 'PATCH') {
+    if (url.pathname === '/api/admin/settings' && ['PATCH', 'PUT'].includes(req.method)) {
       if (!requireAdmin(req, res)) return;
       const input = await body(req); if (typeof input.reviewRequired !== 'boolean') return json(res, 400, { error: '无效的审核模式设置' });
       const db = readData(); db.settings = { ...(db.settings || {}), reviewRequired: input.reviewRequired }; writeData(db);
@@ -41,7 +41,7 @@ const server = http.createServer(async (req, res) => {
     }
     const adminCourse = url.pathname.match(/^\/api\/admin\/courses\/([^/]+)$/);
     const adminReview = url.pathname.match(/^\/api\/admin\/courses\/([^/]+)\/reviews\/([^/]+)$/);
-    if ((adminCourse || adminReview) && ['PATCH', 'DELETE'].includes(req.method)) {
+    if ((adminCourse || adminReview) && ['PATCH', 'PUT', 'DELETE'].includes(req.method)) {
       if (!requireAdmin(req, res)) return;
       const db = readData(), course = db.courses.find(c => c.id === (adminCourse || adminReview)[1]);
       if (!course) return json(res, 404, { error: '课程不存在' });

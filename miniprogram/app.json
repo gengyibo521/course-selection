@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "navigationBarTitleText": "选课地图 · 同学经验库",
+    "navigationBarBackgroundColor": "#0d5b73",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f7f5ef",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

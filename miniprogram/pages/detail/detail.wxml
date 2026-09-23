@@ -1,0 +1,57 @@
+<view wx:if="{{course}}" class="page">
+  <view class="detail-head">
+    <view class="kicker">COURSE FIELD NOTE</view>
+    <view style="margin-top: 12rpx;"><text class="category-tag">{{course.categoryText}}</text></view>
+    <view class="course-title">{{course.name}}</view>
+    <view class="detail-meta">任课教师：{{course.teacher}}　·　已收录 {{course.reviewCount}} 条评价</view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{activeTab === 'reviews' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="reviews">课程评价</view>
+    <view class="tab {{activeTab === 'questions' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="questions">提问与回答 ({{course.questionCount}})</view>
+  </view>
+
+  <!-- 发布区 -->
+  <view class="contribute">
+    <view class="contribute-title">{{activeTab === 'reviews' ? '留下课程评价' : '发起一个问题'}}</view>
+    <textarea class="contribute-input" value="{{draft}}" maxlength="{{activeTab === 'reviews' ? 2000 : 500}}" auto-height
+      placeholder="{{activeTab === 'reviews' ? '可以分享考核方式、点名情况、作业量与个人感受…' : '例如：这门课期末考核是什么形式？'}}"
+      bindinput="onDraftInput" />
+    <button class="btn-primary contribute-btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="postContribution">
+      发布{{activeTab === 'reviews' ? '评价' : '问题'}}
+    </button>
+  </view>
+
+  <!-- 课程评价 -->
+  <block wx:if="{{activeTab === 'reviews'}}">
+    <view wx:if="{{!course.reviews.length}}" class="empty">还没有评价，写下你修读后的体验吧。</view>
+    <view wx:for="{{course.reviews}}" wx:key="id" class="review">
+      <view class="review-head">
+        <text>{{item.source || '同学评价'}}</text>
+        <text>{{item.dateText}}</text>
+      </view>
+      <view class="review-content">{{item.content}}</view>
+    </view>
+  </block>
+
+  <!-- 提问与回答 -->
+  <block wx:else>
+    <view wx:if="{{!course.questions.length}}" class="empty">还没有问题，问问正在上这门课的同学。</view>
+    <view wx:for="{{course.questions}}" wx:key="id" wx:for-item="question" class="question">
+      <view class="question-content"><text class="q-mark">问：</text>{{question.content}}</view>
+      <view wx:for="{{question.answers}}" wx:key="id" wx:for-item="answer" class="answer">
+        <text class="a-mark">答：</text>{{answer.content}}
+      </view>
+      <view class="answer-form">
+        <input class="answer-input" value="{{answerDrafts[question.id] || ''}}" maxlength="1000"
+          placeholder="补充一个回答" bindinput="onAnswerInput" data-qid="{{question.id}}" />
+        <button class="answer-btn" loading="{{answeringQid === question.id}}" disabled="{{answeringQid === question.id}}"
+          bindtap="postAnswer" data-qid="{{question.id}}">回答</button>
+      </view>
+    </view>
+  </block>
+</view>
+
+<view wx:else class="loading-tip">{{loadError || '正在加载课程…'}}</view>
+
+<view wx:if="{{toast}}" class="notice">{{toast}}</view>

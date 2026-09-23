@@ -1,0 +1,108 @@
+<!-- 未登录：管理员登录表单 -->
+<view wx:if="{{!token}}" class="login-page">
+  <view class="login-card">
+    <view class="modal-close" bindtap="goBack">×</view>
+    <view class="kicker">ADMINISTRATION</view>
+    <view class="login-title">管理员登录</view>
+    <view class="login-sub">登录后可审核、隐藏或删除课程和评价。</view>
+    <view class="field">
+      <text class="field-label">账号</text>
+      <input class="field-input" value="{{account}}" maxlength="50" bindinput="onAccountInput" />
+    </view>
+    <view class="field">
+      <text class="field-label">密码</text>
+      <input class="field-input" password value="{{password}}" placeholder="请输入密码" bindinput="onPasswordInput" />
+    </view>
+    <button class="btn-primary" loading="{{loggingIn}}" disabled="{{loggingIn}}" bindtap="login">登录管理后台</button>
+  </view>
+</view>
+
+<!-- 已登录：审核面板 -->
+<view wx:else class="page">
+  <view class="panel-head">
+    <view>
+      <view class="kicker">ADMINISTRATION</view>
+      <view class="panel-title">内容审核中心</view>
+    </view>
+    <view class="logout" bindtap="logout">退出登录</view>
+  </view>
+
+  <!-- 审核模式 -->
+  <view class="moderation-setting" wx:if="{{dashboard}}">
+    <view class="moderation-info">
+      <view class="setting-label">内容发布设置</view>
+      <view class="moderation-title">新内容审核模式</view>
+      <view class="moderation-hint">{{dashboard.settings.reviewRequired ? '新课程和评价将在公开前等待审核。' : '新课程和评价会自动公开，仍可随时隐藏或删除。'}}</view>
+    </view>
+    <view class="mode-switch">
+      <view class="mode {{dashboard.settings.reviewRequired ? 'active' : ''}}" bindtap="setReviewMode" data-required="{{true}}">需要审核</view>
+      <view class="mode {{!dashboard.settings.reviewRequired ? 'active' : ''}}" bindtap="setReviewMode" data-required="{{false}}">无需审核</view>
+    </view>
+  </view>
+
+  <!-- 概览 -->
+  <view class="summary" wx:if="{{dashboard}}">
+    <view class="summary-item">
+      <text class="summary-num">{{dashboard.summary.pendingCourses}}</text>
+      <text class="summary-label">门课程待审核</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-num">{{dashboard.summary.pendingReviews}}</text>
+      <text class="summary-label">条评价待审核</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-num">{{dashboard.courses.length}}</text>
+      <text class="summary-label">门课程总数</text>
+    </view>
+  </view>
+
+  <!-- 课程与评价审核列表 -->
+  <view wx:for="{{dashboard.courses}}" wx:key="id" wx:for-item="course" class="admin-course">
+    <view class="admin-item">
+      <view class="admin-info">
+        <text class="status {{course.statusClass}}">{{course.statusText}}</text>
+        <text class="admin-name">{{course.name}}</text>
+        <view class="admin-sub">任课教师：{{course.teacher}}</view>
+      </view>
+      <view class="actions">
+        <view class="action" bindtap="moderate" data-kind="course" data-course="{{course.id}}" data-status="approved">公开</view>
+        <view class="action" bindtap="moderate" data-kind="course" data-course="{{course.id}}" data-status="hidden">隐藏</view>
+        <view class="action danger" bindtap="askDelete" data-kind="course" data-course="{{course.id}}">删除</view>
+      </view>
+    </view>
+    <view class="admin-reviews">
+      <view wx:if="{{!course.reviews.length}}" class="admin-empty">暂无评价</view>
+      <view wx:for="{{course.reviews}}" wx:key="id" wx:for-item="review" class="admin-item review-item">
+        <view class="admin-info">
+          <text class="status {{review.statusClass}}">{{review.statusText}}</text>
+          <view class="review-text">{{review.content}}</view>
+          <view class="admin-sub">{{review.source || '同学评价'}} · {{review.dateText}}</view>
+        </view>
+        <view class="actions">
+          <view class="action" bindtap="moderate" data-kind="review" data-course="{{course.id}}" data-review="{{review.id}}" data-status="approved">公开</view>
+          <view class="action" bindtap="moderate" data-kind="review" data-course="{{course.id}}" data-review="{{review.id}}" data-status="hidden">隐藏</view>
+          <view class="action danger" bindtap="askDelete" data-kind="review" data-course="{{course.id}}" data-review="{{review.id}}">删除</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{dashboard && !dashboard.courses.length}}" class="admin-empty">暂无课程数据</view>
+</view>
+
+<!-- 删除确认弹层（不可用系统 confirm，需明确说明影响范围） -->
+<view wx:if="{{pendingDelete}}" class="mask" bindtap="cancelDelete">
+  <view class="confirm-card" catchtap="noop">
+    <view class="modal-close" bindtap="cancelDelete">×</view>
+    <view class="confirm-symbol">!</view>
+    <view class="kicker">删除确认</view>
+    <view class="confirm-title">{{pendingDelete.title}}</view>
+    <view class="confirm-text">{{pendingDelete.text}}</view>
+    <view class="confirm-actions">
+      <button class="confirm-cancel" bindtap="cancelDelete">取消，保留内容</button>
+      <button class="confirm-delete" loading="{{deleting}}" disabled="{{deleting}}" bindtap="executeDelete">确认删除</button>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{toast}}" class="notice">{{toast}}</view>

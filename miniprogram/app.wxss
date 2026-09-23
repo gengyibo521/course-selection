@@ -1,0 +1,54 @@
+/* 全局样式：沿用 Web 版配色 ink #162b34 / blue #0d5b73 / lake #dff2ed / paper #f7f5ef / orange #f4774e */
+page {
+  background: #f7f5ef;
+  color: #162b34;
+  font-size: 28rpx;
+  line-height: 1.55;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.kicker {
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: .17em;
+  color: #0d5b73;
+}
+
+.category-tag {
+  display: inline-block;
+  background: #e7f3ef;
+  color: #0d5b73;
+  border-left: 6rpx solid #0d5b73;
+  padding: 4rpx 12rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.btn-primary {
+  background: #0d5b73;
+  color: #fff;
+  border-radius: 0;
+  font-weight: 600;
+  font-size: 30rpx;
+  padding: 22rpx 0;
+}
+.btn-primary[disabled] {
+  opacity: .6;
+  color: #fff;
+  background: #0d5b73;
+}
+
+.notice {
+  position: fixed;
+  left: 50%;
+  bottom: 60rpx;
+  transform: translateX(-50%);
+  background: #162b34;
+  color: #fff;
+  padding: 20rpx 30rpx;
+  font-size: 26rpx;
+  box-shadow: 8rpx 8rpx 0 #f4774e;
+  z-index: 99;
+  max-width: 80vw;
+}
