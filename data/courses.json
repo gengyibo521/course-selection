@@ -1,27 +1,6 @@
 {
   "courses": [
     {
-      "id": "91ed75d9-03bb-41e7-a07d-bb5e3bbf97c6",
-      "name": "opencode",
-      "teacher": "gyb",
-      "category": "计算机公共课",
-      "reviews": [
-        {
-          "id": "9e7dd019-8655-4eca-b55e-78b08265214d",
-          "content": "这个课程对于学习可太有用了",
-          "source": "同学新评价",
-          "status": "approved",
-          "createdAt": "2026-09-22T13:38:42.867Z",
-          "helpful": 0,
-          "moderatedAt": "2026-09-22T13:38:56.966Z"
-        }
-      ],
-      "questions": [],
-      "status": "approved",
-      "createdAt": "2026-09-22T13:38:05.975Z",
-      "moderatedAt": "2026-09-22T13:38:14.121Z"
-    },
-    {
       "id": "course-1",
       "name": "最小的伟大(基因)",
       "teacher": "暂未收录",
