@@ -28,7 +28,7 @@ create table if not exists answers (
 create table if not exists settings (id text primary key, review_required boolean not null default true);
 insert into settings (id, review_required) values ('singleton', true) on conflict (id) do nothing;
 
--- 所有数据库访问均通过 Vercel 服务端的 Service Role Key 完成，客户端不直接访问这些表。
+-- 数据库访问由服务端（Supabase Edge Function / Vercel API）的 Service Role Key 完成，客户端不直接访问这些表。
 alter table courses enable row level security;
 alter table reviews enable row level security;
 alter table questions enable row level security;

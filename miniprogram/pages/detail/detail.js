@@ -6,14 +6,14 @@ Page({
     loadError: '',
     activeTab: 'reviews',
     draft: '',
-    ratingOptions: ['1 分', '2 分', '3 分', '4 分', '5 分'],
+    ratingOptions: ['请选择', '1 分', '2 分', '3 分', '4 分', '5 分'],
     ratingFields: [
       { field: 'overallRating', label: '总体评价' },
       { field: 'teachingRating', label: '教学质量' },
       { field: 'valueRating', label: '课程收获' },
       { field: 'recommendation', label: '推荐意愿' }
     ],
-    ratings: { overallRating: 4, teachingRating: 4, valueRating: 4, recommendation: 4 },
+    ratings: { overallRating: 0, teachingRating: 0, valueRating: 0, recommendation: 0 },
     submitting: false,
     answerDrafts: {},
     answeringQid: '',
@@ -25,22 +25,19 @@ Page({
     this.loadCourse();
   },
 
-  loadCourse() {
+  async loadCourse() {
     // 优先使用目录页已加载的数据，避免整库重复拉取
     const cached = getApp().globalData.courses.find(course => course.id === this.courseId);
     if (cached) {
       this.setCourse(cached);
       return;
     }
-    wx.request({
-      url: `${api.BASE_URL}/courses`,
-      success: res => {
-        const found = (res.data.courses || []).find(course => course.id === this.courseId);
-        if (found) this.setCourse(api.decorateCourse(found));
-        else this.setData({ loadError: '课程不存在或暂不可见' });
-      },
-      fail: () => this.setData({ loadError: '网络请求失败，请稍后重试' })
-    });
+    try {
+      const course = await api.request(`courses/${encodeURIComponent(this.courseId)}`);
+      this.setCourse(api.decorateCourse(course));
+    } catch (error) {
+      this.setData({ loadError: error.message });
+    }
   },
 
   setCourse(course) {
@@ -89,17 +86,21 @@ Page({
     try {
       if (this.data.activeTab === 'reviews') {
         const scores = this.data.ratings;
-        const review = await api.request(`courses/${this.courseId}/reviews`, { method: 'POST', data: { content, overallRating: scores.overallRating + 1, teachingRating: scores.teachingRating + 1, valueRating: scores.valueRating + 1, recommendation: scores.recommendation + 1 } });
+        if (Object.values(scores).some(value => !value)) {
+          this.showToast('请完成全部评分项');
+          return;
+        }
+        const review = await api.request(`courses/${this.courseId}/reviews`, { method: 'POST', data: { content, ...scores } });
         if (review.status === 'approved') {
           const course = this.data.course;
           course.reviews.unshift(Object.assign({}, review, { dateText: api.formatDate(review.createdAt) }));
           course.reviewCount = course.reviews.length;
-          this.setData({ course, draft: '' });
+          this.setData({ course, draft: '', ratings: { overallRating: 0, teachingRating: 0, valueRating: 0, recommendation: 0 } });
           this.syncToGlobal(course);
           getApp().globalData.coursesLoaded = false;
           this.showToast('评价已发布，感谢分享！');
         } else {
-          this.setData({ draft: '' });
+          this.setData({ draft: '', ratings: { overallRating: 0, teachingRating: 0, valueRating: 0, recommendation: 0 } });
           this.showToast('评价已提交，审核通过后将公开显示。');
         }
       } else {

@@ -3,7 +3,7 @@
 ## Run and deploy
 
 - `npm start` (or `npm run dev`) runs the dependency-free Node server at `http://localhost:3000` (`PORT` overrides the port); it serves `public/` and a JSON-backed `/api`. There is no npm install, build, lint, or test script. For JS changes, run `node --check` on affected files and smoke-check `GET http://localhost:3000/api/courses`.
-- Production API is the Deno Edge Function `supabase/functions/api/index.ts`, at `https://hfimjntwnfvlhrvxctmd.supabase.co/functions/v1/api` (`GET .../courses`). Deploy with `npx supabase functions deploy api --project-ref hfimjntwnfvlhrvxctmd --no-verify-jwt` and `SUPABASE_ACCESS_TOKEN`. `api/[...path].js` and `vercel.json` belong to the paused Vercel architecture, not the running backend; keep equivalent routes/contracts aligned when editing either API.
+- The online web API is the Vercel Serverless Function `api/[...path].js`, backed by Supabase PostgreSQL. The WeChat miniprogram uses the equivalent Deno Edge Function `supabase/functions/api/index.ts` at `https://hfimjntwnfvlhrvxctmd.supabase.co/functions/v1/api` (`GET .../courses`). Deploy the Edge Function with `npx supabase functions deploy api --project-ref hfimjntwnfvlhrvxctmd --no-verify-jwt` and `SUPABASE_ACCESS_TOKEN`. Keep the Vercel API and Edge Function routes/contracts aligned when editing either API.
 - `public/app.js` calls local `/api/...`; `miniprogram/utils/api.js` calls the Edge Function directly. The miniprogram uses `PUT` for admin updates because `wx.request` does not support `PATCH`; the Edge Function accepts both. Preview `miniprogram/` with WeChat Developer Tools.
 
 ## Data and auth

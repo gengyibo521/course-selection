@@ -1,6 +1,6 @@
 # 选课地图
 
-一个将同学课程评价整理为可查询、可持续补充的应用。包含响应式网页端与微信小程序端，生产环境后端为 Supabase Edge Function + PostgreSQL，本地可用零依赖 Node 服务器以 JSON 数据运行。
+一个将同学课程评价整理为可查询、可持续补充的应用。包含响应式网页端与微信小程序端，线上使用 Vercel Serverless API / Supabase Edge Function + PostgreSQL，本地可用零依赖 Node 服务器以 JSON 数据运行。
 
 ## 启动
 
@@ -21,9 +21,13 @@ npm start
 - 收录新的课程和任课教师。
 - 本地运行时，所有信息持久化保存在本地 [`data/courses.json`](data/courses.json)。
 
-## 生产架构（Supabase Edge Function）
+## 生产架构（Vercel 网页端 + Supabase Edge Function 小程序端）
 
-线上 API 部署为 Supabase Edge Function：`https://hfimjntwnfvlhrvxctmd.supabase.co/functions/v1/api`，源码在 [`supabase/functions/api/index.ts`](supabase/functions/api/index.ts)（由 [`api/[...path].js`](api/[...path].js) 移植的 Deno 版本，路由与 JSON 契约一致）。部署命令：
+在线网页使用 Vercel Serverless API：[`api/[...path].js`](api/[...path].js)，网页前端仍使用 [`public/`](public/)；Vercel API 通过 Supabase PostgreSQL 读写生产数据。
+
+微信小程序使用等价的 Supabase Edge Function：`https://hfimjntwnfvlhrvxctmd.supabase.co/functions/v1/api`，源码在 [`supabase/functions/api/index.ts`](supabase/functions/api/index.ts)。两套线上 API 的路由和 JSON 契约保持一致。
+
+Edge Function 部署命令：
 
 ```bash
 npx supabase functions deploy api --project-ref hfimjntwnfvlhrvxctmd --no-verify-jwt
@@ -43,15 +47,15 @@ npx supabase functions deploy api --project-ref hfimjntwnfvlhrvxctmd --no-verify
 
 已有数据库升级时，需再次在 SQL Editor 执行 [`supabase/schema.sql`](supabase/schema.sql) 中的 `alter table reviews add column if not exists ...` 语句，再部署 Edge Function。
 
-**注意**：早期的 Vercel 部署（`course-selection-orcin.vercel.app`）已暂停，不再是生产后端；`api/[...path].js` 与 `vercel.json` 仅作为 Edge Function 移植来源保留。不要在未确定架构前恢复 Vercel 部署。
+网页端 Vercel 部署已重新开启。Vercel 使用 [`vercel.json`](vercel.json) 将 `/api/*` 请求转发到 [`api/[...path].js`](api/[...path].js)，并托管 [`public/`](public/) 静态页面。不要把 Supabase `service_role` 密钥放入网页或小程序前端代码。
 
 ## 微信小程序
 
 `miniprogram/` 为微信小程序端，数据同样来自上述 Edge Function（见 [`miniprogram/utils/api.js`](miniprogram/utils/api.js) 的 `BASE_URL`）。用微信开发者工具导入 `miniprogram/` 目录即可预览。
 
-## Vercel + Supabase 部署（旧方案，已暂停）
+## Vercel + Supabase 网页部署
 
-线上版使用 Vercel 承载网页与 API，使用 Supabase PostgreSQL 保存课程、评价、问答和审核设置。不要将 Supabase 的 `service_role` 密钥放入前端代码或提交到 GitHub。
+线上网页使用 Vercel 承载网页与 API，使用 Supabase PostgreSQL 保存课程、评价、问答和审核设置。不要将 Supabase 的 `service_role` 密钥放入前端代码或提交到 GitHub。
 
 ### 1. 创建数据库表
 
@@ -95,7 +99,7 @@ node scripts/migrate_to_supabase.js
 4. 添加变量后，在 Vercel 的 **Deployments** 页面执行一次 **Redeploy**。
 5. 打开 `https://你的项目.vercel.app/api/courses`；若返回课程 JSON，说明 API 和数据库已正常连接。再打开首页，依次测试课程浏览、提交评价、管理员登录和审核。
 
-本地仍可使用 `npm start` 进行 JSON 数据模式开发；Vercel 不会运行 [`scripts/local-server.js`](scripts/local-server.js)，而是运行 [`api/[...path].js`](api/[...path].js)。
+本地仍可使用 `npm start` 进行 JSON 数据模式开发；Vercel 不会运行 [`scripts/local-server.js`](scripts/local-server.js)，而是运行 [`api/[...path].js`](api/[...path].js)。因此网页端前端代码不需要区分本地和线上，均请求相对路径 `/api/...`，由运行环境选择对应后端。
 
 ## 数据导入
 
@@ -124,8 +128,8 @@ JSON 数据迁移到 Supabase 用 [`scripts/migrate_to_supabase.js`](scripts/mig
 | 路径 | 说明 |
 | --- | --- |
 | `scripts/local-server.js` | 零依赖 Node.js 本地服务器（静态页面 + JSON API），`npm start` 入口 |
-| `api/[...path].js` | 无状态 API（Vercel Serverless 格式，现为 Edge Function 移植来源） |
-| `supabase/functions/api/index.ts` | 生产 API：Supabase Edge Function（Deno） |
+| `api/[...path].js` | 在线网页 API（Vercel Serverless，使用 Supabase 数据库） |
+| `supabase/functions/api/index.ts` | 微信小程序 API：Supabase Edge Function（Deno） |
 | `supabase/schema.sql` | 生产数据库建表脚本 |
 | `lib/supabase.js` | 服务端到 Supabase 的零依赖请求封装 |
 | `miniprogram/` | 微信小程序端（`pages/` 页面，`utils/api.js` 网络层） |

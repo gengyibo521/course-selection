@@ -216,6 +216,9 @@
   text-decoration: underline;
 }
 
+.pagination { display: flex; align-items: center; justify-content: center; gap: 14rpx; padding: 0 30rpx 32rpx; color: #62767b; font-size: 23rpx; }
+.pagination button { margin: 0; padding: 0 16rpx; font-size: 24rpx; line-height: 60rpx; background: #fffefa; border: 1rpx solid #c9d5d1; border-radius: 0; }
+
 .footer {
   padding: 30rpx;
   font-size: 22rpx;

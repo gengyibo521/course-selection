@@ -11,6 +11,9 @@ Page({
     activeCategory: 'all',
     guide: null,
     filteredCourses: [],
+    page: 1,
+    totalPages: 1,
+    resultCount: 0,
     courseCount: 0,
     reviewCount: 0,
     categoryOptions: api.CATEGORIES,
@@ -24,6 +27,7 @@ Page({
 
   onLoad() {
     this.courses = [];
+    this.requestId = 0;
     this.loadCourses();
   },
 
@@ -31,76 +35,82 @@ Page({
     this.loadCourses().finally(() => wx.stopPullDownRefresh());
   },
 
+  onUnload() {
+    clearTimeout(this.searchTimer);
+    clearTimeout(this._toastTimer);
+  },
+
   onShow() {
     // 从详情页/管理后台返回时同步最新数据；管理端改动会使缓存失效，这里重新拉取
     const app = getApp();
-    if (app.globalData.coursesLoaded && app.globalData.courses.length) {
+    if (app.globalData.coursesLoaded) {
       this.courses = app.globalData.courses;
-      this.render();
-    } else if (this.courses.length && !this.data.loading) {
+      if (app.globalData.catalogMeta) this.applyCatalogMeta(app.globalData.catalogMeta);
+    } else if (this.requestId && !this.data.loading) {
       this.loadCourses();
     }
   },
 
   async loadCourses() {
+    const requestId = ++this.requestId;
     this.setData({ loading: true });
     try {
-      const data = await api.request('courses?page=1&pageSize=500&sort=rating');
+      const sorts = ['rating', 'reviews', 'name', 'new'];
+      const params = [`page=${this.data.page}`, 'pageSize=12', `sort=${sorts[this.data.sortIndex]}`];
+      if (this.data.activeCategory !== 'all') params.push(`category=${encodeURIComponent(this.data.activeCategory)}`);
+      if (this.data.keyword.trim()) params.push(`search=${encodeURIComponent(this.data.keyword.trim())}`);
+      const data = await api.request(`courses?${params.join('&')}`);
+      if (requestId !== this.requestId) return;
       const app = getApp();
       app.globalData.courses = (data.courses || []).map(api.decorateCourse);
       app.globalData.coursesLoaded = true;
+      app.globalData.catalogMeta = { stats: data.stats, pagination: data.pagination };
       this.courses = app.globalData.courses;
-      this.render();
+      this.applyCatalogMeta(app.globalData.catalogMeta);
     } catch (error) {
-      this.showToast(error.message);
+      if (requestId === this.requestId) this.showToast(error.message);
     } finally {
-      this.setData({ loading: false });
+      if (requestId === this.requestId) this.setData({ loading: false });
     }
   },
 
-  render() {
-    const courses = this.courses;
-    const keyword = this.data.keyword.trim().toLowerCase();
-    const category = this.data.activeCategory;
-
-    let list = courses.filter(course => {
-      const matchCategory = category === 'all' || api.courseCategory(course) === category;
-      if (!matchCategory) return false;
-      if (!keyword) return true;
-      const haystack = `${course.name} ${course.teacher} ${api.courseCategory(course)} ${(course.reviews || []).map(r => r.content).join(' ')}`.toLowerCase();
-      return haystack.includes(keyword);
-    });
-
-    if (this.data.sortIndex === 0) list = list.slice().sort((a, b) => ((b.rating && b.rating.score) || -1) - ((a.rating && a.rating.score) || -1));
-    if (this.data.sortIndex === 1) list = list.slice().sort((a, b) => b.reviewCount - a.reviewCount);
-    if (this.data.sortIndex === 2) list = list.slice().sort((a, b) => a.name.localeCompare(b.name, 'zh'));
-    if (this.data.sortIndex === 3) list = list.slice().sort((a, b) => b.createdAtTs - a.createdAtTs);
-
-    const counts = { '通识选修课': 0, '体育课': 0, '计算机公共课': 0, '英语公共课': 0 };
-    courses.forEach(course => { counts[api.courseCategory(course)] += 1; });
-
+  applyCatalogMeta(meta) {
+    const { stats, pagination } = meta;
     this.setData({
-      filteredCourses: list,
-      courseCount: courses.length,
-      reviewCount: courses.reduce((sum, course) => sum + course.reviewCount, 0),
-      categories: api.CATEGORIES.map(key => ({ key, count: counts[key] })),
-      guide: category === 'all' ? null : api.CATEGORY_GUIDES[category]
+      filteredCourses: this.courses,
+      courseCount: stats.totalCourses,
+      reviewCount: stats.totalReviews,
+      categories: api.CATEGORIES.map(key => ({ key, count: stats.categoryCounts[key] || 0 })),
+      page: pagination.page,
+      totalPages: pagination.totalPages,
+      resultCount: pagination.total,
+      guide: this.data.activeCategory === 'all' ? null : api.CATEGORY_GUIDES[this.data.activeCategory]
     });
   },
 
   onSearchInput(event) {
-    this.setData({ keyword: event.detail.value });
-    this.render();
+    this.setData({ keyword: event.detail.value, page: 1 });
+    clearTimeout(this.searchTimer);
+    ++this.requestId;
+    this.searchTimer = setTimeout(() => this.loadCourses(), 220);
   },
 
   onSortChange(event) {
-    this.setData({ sortIndex: Number(event.detail.value) });
-    this.render();
+    this.setData({ sortIndex: Number(event.detail.value), page: 1 });
+    this.loadCourses();
   },
 
   onSelectCategory(event) {
-    this.setData({ activeCategory: event.currentTarget.dataset.category });
-    this.render();
+    this.setData({ activeCategory: event.currentTarget.dataset.category, page: 1 });
+    this.loadCourses();
+  },
+
+  changePage(event) {
+    const page = this.data.page + Number(event.currentTarget.dataset.step);
+    if (this.data.loading || page < 1 || page > this.data.totalPages) return;
+    this.setData({ page });
+    this.loadCourses();
+    wx.pageScrollTo({ scrollTop: 0, duration: 200 });
   },
 
   onOpenDetail(event) {
@@ -138,11 +148,9 @@ Page({
         method: 'POST',
         data: { name, teacher: this.data.newTeacher.trim(), category: api.CATEGORIES[this.data.newCategoryIndex] }
       });
-      // 与 Web 版一致：无需审核时直接并入列表，待审核时仅提示
       if (course.status === 'approved') {
-        this.courses.unshift(api.decorateCourse(Object.assign({ reviews: [], questions: [] }, course)));
-        getApp().globalData.courses = this.courses;
-        this.render();
+        this.setData({ page: 1 });
+        await this.loadCourses();
       }
       this.setData({ showNewCourse: false, newName: '', newTeacher: '', newCategoryIndex: 0 });
       this.showToast(course.status === 'approved' ? '课程已发布，欢迎补充课程评价！' : '课程已提交，审核通过后将公开。');

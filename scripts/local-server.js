@@ -43,6 +43,14 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   try {
     if (url.pathname === '/api/courses' && req.method === 'GET') return json(res, 200, publicCourses(readData(), Object.fromEntries(url.searchParams)));
+    const courseDetail = url.pathname.match(/^\/api\/courses\/([^/]+)$/);
+    if (courseDetail && req.method === 'GET') {
+      // A direct lookup must work even when the course is not on the first catalogue page.
+      const db = readData();
+      const approved = addRatings(db.courses.filter(c => statusOf(c) === 'approved').map(c => ({ ...c, reviews: (c.reviews || []).filter(r => statusOf(r) === 'approved') })));
+      const found = approved.find(c => c.id === decodeURIComponent(courseDetail[1]));
+      return found ? json(res, 200, found) : json(res, 404, { error: '课程不存在或暂不可见' });
+    }
     if (url.pathname === '/api/admin/login' && req.method === 'POST') {
       const input = await body(req);
       if (clean(input.account, 50) !== ADMIN_ACCOUNT || input.password !== ADMIN_PASSWORD) return json(res, 401, { error: '账号或密码错误' });

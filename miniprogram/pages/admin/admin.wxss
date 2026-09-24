@@ -75,6 +75,9 @@
   font-weight: 700;
 }
 .mode.active { background: #fffefa; color: #0d5b73; box-shadow: 0 2rpx 8rpx rgba(22, 43, 52, .16); }
+.mode.busy { opacity: .5; }
+.admin-pagination { display: flex; justify-content: center; align-items: center; gap: 14rpx; font-size: 23rpx; color: #62767b; }
+.admin-pagination button { margin: 0; padding: 0 16rpx; font-size: 24rpx; line-height: 60rpx; border-radius: 0; background: #fffefa; }
 
 .summary {
   display: flex;

@@ -1,6 +1,7 @@
 App({
   globalData: {
     courses: [],
-    coursesLoaded: false
+    coursesLoaded: false,
+    catalogMeta: null
   }
 });

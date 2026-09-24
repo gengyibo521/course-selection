@@ -140,6 +140,11 @@ Deno.serve(async (req) => {
     const input = ['POST', 'PATCH', 'PUT'].includes(req.method) ? await req.json().catch(() => { throw new Error('请求内容格式不正确'); }) : {};
 
     if (parts.join('/') === 'courses' && req.method === 'GET') return json(200, await publicCoursePage(db, new URL(req.url).searchParams));
+    if (parts[0] === 'courses' && parts.length === 2 && req.method === 'GET') {
+      const courses = addRatings(await allCourses(db));
+      const course = courses.find(item => item.id === parts[1]);
+      return course ? json(200, course) : json(404, { error: '课程不存在或暂不可见' });
+    }
     if (parts.join('/') === 'admin/login' && req.method === 'POST') {
       const account = Deno.env.get('ADMIN_ACCOUNT') || 'admin';
       const password = Deno.env.get('ADMIN_PASSWORD');

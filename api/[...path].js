@@ -102,9 +102,14 @@ module.exports = async (req, res) => {
     if (!db.configured()) return send(res, 503, { error: '网站正在初始化数据库，请稍后重试' });
     const pathname = new URL(req.url, 'http://localhost').pathname.replace(/^\/api\/?/, '');
     const parts = pathname.split('/').filter(Boolean).map(decodeURIComponent);
-    const input = ['POST', 'PATCH'].includes(req.method) ? readBody(req) : {};
+    const input = ['POST', 'PATCH', 'PUT'].includes(req.method) ? readBody(req) : {};
 
     if (parts.join('/') === 'courses' && req.method === 'GET') return send(res, 200, await publicCoursePage(new URL(req.url, 'http://localhost').searchParams));
+    if (parts[0] === 'courses' && parts.length === 2 && req.method === 'GET') {
+      const courses = addRatings(await allCourses());
+      const course = courses.find(item => item.id === parts[1]);
+      return course ? send(res, 200, course) : send(res, 404, { error: '课程不存在或暂不可见' });
+    }
     if (parts.join('/') === 'admin/login' && req.method === 'POST') {
       const account = process.env.ADMIN_ACCOUNT || 'admin', password = process.env.ADMIN_PASSWORD;
       if (!password) return send(res, 503, { error: '管理员账户尚未配置' });
@@ -116,13 +121,13 @@ module.exports = async (req, res) => {
       if (!requireAdmin(req)) return send(res, 401, { error: '请先以管理员身份登录' });
       return send(res, 200, await dashboard());
     }
-    if (parts.join('/') === 'admin/settings' && req.method === 'PATCH') {
+    if (parts.join('/') === 'admin/settings' && ['PATCH', 'PUT'].includes(req.method)) {
       if (!requireAdmin(req)) return send(res, 401, { error: '请先以管理员身份登录' });
       if (typeof input.reviewRequired !== 'boolean') return send(res, 400, { error: '无效的审核模式设置' });
       await db.update('settings', 'id=eq.singleton', { review_required: input.reviewRequired });
       return send(res, 200, { reviewRequired: input.reviewRequired });
     }
-    if (parts[0] === 'admin' && parts[1] === 'courses' && ['PATCH', 'DELETE'].includes(req.method)) {
+    if (parts[0] === 'admin' && parts[1] === 'courses' && ['PATCH', 'PUT', 'DELETE'].includes(req.method)) {
       if (!requireAdmin(req)) return send(res, 401, { error: '请先以管理员身份登录' });
       const courseId = parts[2], reviewId = parts[3] === 'reviews' ? parts[4] : null;
       const table = reviewId ? 'reviews' : 'courses', query = reviewId ? `course_id=${iso(courseId)}&id=${iso(reviewId)}` : `id=${iso(courseId)}`;

@@ -13,7 +13,9 @@ function request(path, options = {}) {
           resolve(res.data);
         } else {
           const message = (res.data && res.data.error) || '操作未成功';
-          reject(new Error(message));
+          const error = new Error(message);
+          error.statusCode = res.statusCode;
+          reject(error);
         }
       },
       fail(err) {

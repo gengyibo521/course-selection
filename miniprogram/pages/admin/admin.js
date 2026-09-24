@@ -7,6 +7,12 @@ Page({
     password: '',
     loggingIn: false,
     dashboard: null,
+    visibleCourses: [],
+    courseTotal: 0,
+    page: 1,
+    totalPages: 1,
+    modeUpdating: false,
+    acting: false,
     pendingDelete: null,
     deleting: false,
     toast: ''
@@ -51,13 +57,14 @@ Page({
       await api.request('admin/logout', { method: 'POST', header: api.authHeader() });
     } catch (error) { /* 本地退出不依赖远端成功 */ }
     wx.removeStorageSync('adminToken');
-    this.setData({ token: '', dashboard: null });
+    this.setData({ token: '', dashboard: null, visibleCourses: [] });
     this.showToast('已退出管理员登录。');
   },
 
   async loadDashboard() {
     try {
       const dashboard = await api.request('admin/dashboard', { header: api.authHeader() });
+      this.allCourses = dashboard.courses;
       dashboard.courses.forEach(course => {
         course.statusClass = api.courseStatus(course);
         course.statusText = api.statusText(course.status);
@@ -68,11 +75,15 @@ Page({
           review.ratingText = review.overallRating ? `总体 ${review.overallRating}/5 · 教学 ${review.teachingRating}/5 · 收获 ${review.valueRating}/5 · 推荐 ${review.recommendation}/5` : '历史文字评价 · 不计入评分';
         });
       });
-      this.setData({ dashboard });
+      this.allCourses.sort((a, b) => Number(b.statusClass === 'pending' || b.reviews.some(r => r.statusClass === 'pending')) - Number(a.statusClass === 'pending' || a.reviews.some(r => r.statusClass === 'pending')));
+      this.setData({ dashboard: { settings: dashboard.settings, summary: dashboard.summary }, courseTotal: dashboard.courses.length });
+      this.renderPage();
     } catch (error) {
-      // 令牌失效时回到登录态
-      wx.removeStorageSync('adminToken');
-      this.setData({ token: '', dashboard: null });
+      // 网络故障不应清除仍有效的会话，方便管理员直接重试。
+      if (error.statusCode === 401) {
+        wx.removeStorageSync('adminToken');
+        this.setData({ token: '', dashboard: null, visibleCourses: [] });
+      }
       this.showToast(error.message);
     }
   },
@@ -82,13 +93,30 @@ Page({
     const app = getApp();
     app.globalData.courses = [];
     app.globalData.coursesLoaded = false;
+    app.globalData.catalogMeta = null;
+  },
+
+  renderPage() {
+    const courses = this.allCourses || [];
+    const totalPages = Math.max(1, Math.ceil(courses.length / 8));
+    const page = Math.min(this.data.page, totalPages);
+    this.setData({ page, totalPages, visibleCourses: courses.slice((page - 1) * 8, page * 8) });
+  },
+
+  changePage(event) {
+    const page = this.data.page + Number(event.currentTarget.dataset.step);
+    if (page < 1 || page > this.data.totalPages) return;
+    this.setData({ page });
+    this.renderPage();
+    wx.pageScrollTo({ scrollTop: 0, duration: 200 });
   },
 
   async setReviewMode(event) {
     // data-required="{{true}}" 传入的是布尔值，需同时兼容布尔与字符串
     const raw = event.currentTarget.dataset.required;
     const required = raw === true || raw === 'true';
-    if (!this.data.dashboard || required === this.data.dashboard.settings.reviewRequired) return;
+    if (!this.data.dashboard || this.data.modeUpdating || required === this.data.dashboard.settings.reviewRequired) return;
+    this.setData({ modeUpdating: true });
     try {
       // wx.request 不支持 PATCH，管理端更新统一使用 PUT
       const settings = await api.request('admin/settings', {
@@ -100,12 +128,16 @@ Page({
       this.showToast(required ? '已开启审核：新内容将等待审核。' : '已关闭审核：新内容将自动公开。');
     } catch (error) {
       this.showToast(error.message);
+    } finally {
+      this.setData({ modeUpdating: false });
     }
   },
 
   async moderate(event) {
     const { kind, course, review, status } = event.currentTarget.dataset;
+    if (this.data.acting) return;
     const path = kind === 'review' ? `admin/courses/${course}/reviews/${review}` : `admin/courses/${course}`;
+    this.setData({ acting: true });
     try {
       await api.request(path, { method: 'PUT', header: api.authHeader(), data: { status } });
       this.invalidateCoursesCache();
@@ -113,6 +145,8 @@ Page({
       this.showToast('管理操作已完成。');
     } catch (error) {
       this.showToast(error.message);
+    } finally {
+      this.setData({ acting: false });
     }
   },
 
@@ -138,7 +172,7 @@ Page({
 
   async executeDelete() {
     const target = this.data.pendingDelete;
-    if (!target) return;
+    if (!target || this.data.deleting) return;
     this.setData({ deleting: true });
     const path = target.kind === 'review'
       ? `admin/courses/${target.course}/reviews/${target.review}`
