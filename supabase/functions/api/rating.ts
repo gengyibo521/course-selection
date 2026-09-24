@@ -26,11 +26,13 @@ export function addRatings(courses) {
     const validReviews = reviews.filter(review => reviewScore(review) !== null);
     const scores = validReviews.map(reviewScore);
     const count = scores.length;
-    if (!count) return { ...course, reviews, rating: { count: 0, ranked: false, rank: null, score: null, average: null, averageOverall: null } };
-    const average = scores.reduce((sum, score) => sum + score, 0) / count;
-    const score = (count * average + PRIOR_WEIGHT * baselines[categoryOf(course)]) / (count + PRIOR_WEIGHT);
-    const averageOverall = validReviews.reduce((sum, review) => sum + review.overallRating, 0) / count;
-    return { ...course, reviews, rating: { count, ranked: count >= MIN_RANKED_REVIEWS, rank: null, score: Math.round(score * 10) / 10, average: Math.round(average * 10) / 10, averageOverall: Math.round(averageOverall * 10) / 10 } };
+    const initialScore = Number.isInteger(course.initialScore) && course.initialScore >= 0 && course.initialScore <= 100 ? course.initialScore : null;
+    if (!count && initialScore === null) return { ...course, reviews, rating: { count: 0, ranked: false, rank: null, score: null, average: null, averageOverall: null } };
+    const average = count ? scores.reduce((sum, score) => sum + score, 0) / count : null;
+    const baseline = initialScore ?? baselines[categoryOf(course)];
+    const score = (scores.reduce((sum, value) => sum + value, 0) + PRIOR_WEIGHT * baseline) / (count + PRIOR_WEIGHT);
+    const averageOverall = count ? validReviews.reduce((sum, review) => sum + review.overallRating, 0) / count : null;
+    return { ...course, reviews, rating: { count, ranked: count >= MIN_RANKED_REVIEWS, rank: null, score: Math.round(score * 10) / 10, average: count ? Math.round(average * 10) / 10 : null, averageOverall: count ? Math.round(averageOverall * 10) / 10 : null, initialScore } };
   });
   CATEGORIES.forEach(category => rated.filter(course => categoryOf(course) === category && course.rating.ranked).sort((a, b) => b.rating.score - a.rating.score || b.rating.count - a.rating.count || a.name.localeCompare(b.name, 'zh')).forEach((course, index) => { course.rating.rank = index + 1; }));
   return rated;

@@ -73,8 +73,8 @@ function decorateCourse(course) {
     reviewCount: (course.reviews || []).length,
     questionCount: (course.questions || []).length,
     createdAtTs: new Date(course.createdAt).getTime() || 0,
-    ratingText: course.rating && course.rating.count ? `${course.rating.score} 推荐分` : '等待评分',
-    ratingMeta: course.rating && course.rating.count ? `${course.rating.averageOverall} / 5 · ${course.rating.count} 份评分` : '新评分将用于推荐排序',
+    ratingText: course.rating && course.rating.score != null ? `${course.rating.score} 推荐分` : '等待评分',
+    ratingMeta: course.rating && course.rating.count ? `${course.rating.averageOverall} / 5 · ${course.rating.count} 份同学评分` : course.rating && course.rating.score != null ? '历史评价初始分 · 暂无同学评分' : '新评分将用于推荐排序',
     rankText: course.rating && course.rating.ranked ? `分类第 ${course.rating.rank} 名` : ''
   });
 }

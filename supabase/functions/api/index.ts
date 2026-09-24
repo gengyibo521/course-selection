@@ -86,7 +86,7 @@ async function allCourses(db, includeHidden = false) {
   ]);
   const courses = courseRows.map(row => ({
     id: row.id, name: row.name, teacher: row.teacher, category: row.category, status: row.status,
-    createdAt: row.created_at, moderatedAt: row.moderated_at, imported: row.imported,
+    createdAt: row.created_at, moderatedAt: row.moderated_at, imported: row.imported, initialScore: row.initial_score,
     reviews: [], questions: []
   }));
   const courseMap = new Map(courses.map(course => [course.id, course]));

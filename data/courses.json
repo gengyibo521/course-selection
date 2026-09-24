@@ -58,7 +58,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-2",
@@ -90,7 +91,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 78
     },
     {
       "id": "course-3",
@@ -115,7 +117,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 70
     },
     {
       "id": "course-4",
@@ -168,7 +171,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 58
     },
     {
       "id": "course-5",
@@ -207,7 +211,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-6",
@@ -232,7 +237,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 84
     },
     {
       "id": "course-7",
@@ -257,7 +263,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 74
     },
     {
       "id": "course-8",
@@ -289,7 +296,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 76
     },
     {
       "id": "course-9",
@@ -314,7 +322,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 66
     },
     {
       "id": "course-10",
@@ -332,7 +341,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-11",
@@ -364,7 +374,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 69
     },
     {
       "id": "course-12",
@@ -382,7 +393,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 84
     },
     {
       "id": "course-13",
@@ -400,7 +412,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 76
     },
     {
       "id": "course-14",
@@ -439,7 +452,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 78
     },
     {
       "id": "course-15",
@@ -485,7 +499,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 68
     },
     {
       "id": "course-16",
@@ -517,7 +532,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 93
     },
     {
       "id": "course-17",
@@ -549,7 +565,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 89
     },
     {
       "id": "course-18",
@@ -574,7 +591,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-19",
@@ -599,7 +617,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 78
     },
     {
       "id": "course-20",
@@ -617,7 +636,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 39
     },
     {
       "id": "course-21",
@@ -677,7 +697,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 43
     },
     {
       "id": "course-22",
@@ -709,7 +730,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 61
     },
     {
       "id": "course-23",
@@ -755,7 +777,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 81
     },
     {
       "id": "course-24",
@@ -780,7 +803,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-25",
@@ -805,7 +829,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 76
     },
     {
       "id": "course-26",
@@ -844,7 +869,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 87
     },
     {
       "id": "course-27",
@@ -876,7 +902,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 66
     },
     {
       "id": "course-28",
@@ -908,7 +935,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-29",
@@ -954,7 +982,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 94
     },
     {
       "id": "course-30",
@@ -979,7 +1008,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-31",
@@ -1004,7 +1034,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 89
     },
     {
       "id": "course-32",
@@ -1036,7 +1067,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 27
     },
     {
       "id": "course-33",
@@ -1089,7 +1121,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 90
     },
     {
       "id": "course-34",
@@ -1114,7 +1147,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-35",
@@ -1181,7 +1215,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 53
     },
     {
       "id": "course-36",
@@ -1199,7 +1234,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 89
     },
     {
       "id": "course-37",
@@ -1224,7 +1260,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-38",
@@ -1249,7 +1286,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 83
     },
     {
       "id": "course-39",
@@ -1274,7 +1312,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 93
     },
     {
       "id": "course-40",
@@ -1299,7 +1338,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-41",
@@ -1324,7 +1364,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 55
     },
     {
       "id": "course-42",
@@ -1412,7 +1453,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 5
     },
     {
       "id": "course-43",
@@ -1437,7 +1479,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 79
     },
     {
       "id": "course-44",
@@ -1455,7 +1498,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 55
     },
     {
       "id": "course-45",
@@ -1487,7 +1531,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 72
     },
     {
       "id": "course-46",
@@ -1505,7 +1550,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 79
     },
     {
       "id": "course-47",
@@ -1537,7 +1583,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 87
     },
     {
       "id": "course-48",
@@ -1604,7 +1651,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 29
     },
     {
       "id": "course-49",
@@ -1636,7 +1684,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 61
     },
     {
       "id": "course-50",
@@ -1661,7 +1710,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 86
     },
     {
       "id": "course-51",
@@ -1700,7 +1750,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 85
     },
     {
       "id": "course-52",
@@ -1718,7 +1769,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 49
     },
     {
       "id": "course-53",
@@ -1757,7 +1809,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 40
     },
     {
       "id": "course-54",
@@ -1789,7 +1842,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 94
     },
     {
       "id": "course-55",
@@ -1814,7 +1868,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-56",
@@ -1846,7 +1901,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 56
     },
     {
       "id": "course-57",
@@ -1864,7 +1920,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-58",
@@ -1889,7 +1946,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 86
     },
     {
       "id": "course-59",
@@ -1907,7 +1965,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 78
     },
     {
       "id": "course-60",
@@ -1932,7 +1991,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 90
     },
     {
       "id": "course-61",
@@ -1985,7 +2045,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 69
     },
     {
       "id": "course-62",
@@ -2003,7 +2064,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 86
     },
     {
       "id": "course-63",
@@ -2042,7 +2104,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 79
     },
     {
       "id": "course-64",
@@ -2060,7 +2123,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 62
     },
     {
       "id": "course-65",
@@ -2078,7 +2142,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 79
     },
     {
       "id": "course-66",
@@ -2103,7 +2168,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-67",
@@ -2121,7 +2187,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 78
     },
     {
       "id": "course-68",
@@ -2146,7 +2213,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 66
     },
     {
       "id": "course-69",
@@ -2164,7 +2232,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 79
     },
     {
       "id": "course-70",
@@ -2196,7 +2265,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-71",
@@ -2214,7 +2284,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 76
     },
     {
       "id": "course-72",
@@ -2239,7 +2310,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 84
     },
     {
       "id": "course-73",
@@ -2264,7 +2336,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 88
     },
     {
       "id": "course-74",
@@ -2282,7 +2355,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 69
     },
     {
       "id": "course-75",
@@ -2300,7 +2374,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-76",
@@ -2325,7 +2400,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-77",
@@ -2350,7 +2426,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 89
     },
     {
       "id": "course-78",
@@ -2382,7 +2459,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 93
     },
     {
       "id": "course-79",
@@ -2400,7 +2478,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 73
     },
     {
       "id": "course-80",
@@ -2425,7 +2504,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 94
     },
     {
       "id": "course-81",
@@ -2450,7 +2530,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 87
     },
     {
       "id": "course-82",
@@ -2510,7 +2591,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 91
     },
     {
       "id": "course-83",
@@ -2563,7 +2645,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 63
     },
     {
       "id": "course-84",
@@ -2609,7 +2692,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 48
     },
     {
       "id": "course-85",
@@ -2634,7 +2718,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 85
     },
     {
       "id": "course-86",
@@ -2652,7 +2737,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 92
     },
     {
       "id": "course-87",
@@ -2670,7 +2756,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 65
     },
     {
       "id": "course-88",
@@ -2730,7 +2817,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 86
     },
     {
       "id": "course-89",
@@ -2748,7 +2836,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 78
     },
     {
       "id": "course-90",
@@ -2780,7 +2869,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 83
     },
     {
       "id": "course-91",
@@ -2847,7 +2937,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 48
     },
     {
       "id": "course-92",
@@ -2872,7 +2963,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 53
     },
     {
       "id": "course-93",
@@ -2897,7 +2989,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 93
     },
     {
       "id": "course-94",
@@ -2929,7 +3022,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-95",
@@ -3003,7 +3097,8 @@
         }
       ],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-96",
@@ -3021,7 +3116,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 84
     },
     {
       "id": "course-97",
@@ -3039,7 +3135,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 89
     },
     {
       "id": "course-98",
@@ -3064,7 +3161,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "course-99",
@@ -3082,7 +3180,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 32
     },
     {
       "id": "course-100",
@@ -3121,7 +3220,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 68
     },
     {
       "id": "course-101",
@@ -3174,7 +3274,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-102",
@@ -3206,7 +3307,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "course-103",
@@ -3245,7 +3347,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 72
     },
     {
       "id": "course-104",
@@ -3277,7 +3380,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 76
     },
     {
       "id": "course-105",
@@ -3316,7 +3420,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 88
     },
     {
       "id": "course-106",
@@ -3341,7 +3446,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 94
     },
     {
       "id": "course-107",
@@ -3366,7 +3472,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 81
     },
     {
       "id": "course-108",
@@ -3391,7 +3498,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-109",
@@ -3409,7 +3517,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 79
     },
     {
       "id": "course-110",
@@ -3427,7 +3536,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 90
     },
     {
       "id": "course-111",
@@ -3452,7 +3562,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 63
     },
     {
       "id": "course-112",
@@ -3470,7 +3581,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 91
     },
     {
       "id": "course-113",
@@ -3509,7 +3621,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 95
     },
     {
       "id": "course-114",
@@ -3527,7 +3640,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 38
     },
     {
       "id": "course-115",
@@ -3545,7 +3659,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 80
     },
     {
       "id": "course-116",
@@ -3563,7 +3678,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 48
     },
     {
       "id": "course-117",
@@ -3602,7 +3718,8 @@
         }
       ],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-118",
@@ -3641,7 +3758,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 72
     },
     {
       "id": "course-119",
@@ -3666,7 +3784,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 97
     },
     {
       "id": "course-120",
@@ -3684,7 +3803,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 76
     },
     {
       "id": "course-121",
@@ -3709,7 +3829,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 43
     },
     {
       "id": "course-122",
@@ -3755,7 +3876,8 @@
         }
       ],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 94
     },
     {
       "id": "course-123",
@@ -3780,7 +3902,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 85
     },
     {
       "id": "course-124",
@@ -3826,7 +3949,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 72
     },
     {
       "id": "course-125",
@@ -3844,7 +3968,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 42
     },
     {
       "id": "course-126",
@@ -3886,7 +4011,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 73
     },
     {
       "id": "course-128",
@@ -3904,7 +4030,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 88
     },
     {
       "id": "course-129",
@@ -3964,7 +4091,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 52
     },
     {
       "id": "course-130",
@@ -3982,7 +4110,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 89
     },
     {
       "id": "course-131",
@@ -4007,7 +4136,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 59
     },
     {
       "id": "course-132",
@@ -4053,7 +4183,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 97
     },
     {
       "id": "course-133",
@@ -4078,7 +4209,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 87
     },
     {
       "id": "course-134",
@@ -4096,7 +4228,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-135",
@@ -4149,7 +4282,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 76
     },
     {
       "id": "course-136",
@@ -4167,7 +4301,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 60
     },
     {
       "id": "course-137",
@@ -4192,7 +4327,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 79
     },
     {
       "id": "course-138",
@@ -4224,7 +4360,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 97
     },
     {
       "id": "course-139",
@@ -4242,7 +4379,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-140",
@@ -4260,7 +4398,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 76
     },
     {
       "id": "course-141",
@@ -4299,7 +4438,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 94
     },
     {
       "id": "course-142",
@@ -4338,7 +4478,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 76
     },
     {
       "id": "course-143",
@@ -4356,7 +4497,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 84
     },
     {
       "id": "course-144",
@@ -4381,7 +4523,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 91
     },
     {
       "id": "course-145",
@@ -4448,7 +4591,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 24
     },
     {
       "id": "course-146",
@@ -4466,7 +4610,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "course-147",
@@ -4512,7 +4657,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 93
     },
     {
       "id": "course-148",
@@ -4537,7 +4683,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 83
     },
     {
       "id": "course-149",
@@ -4576,7 +4723,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 27
     },
     {
       "id": "course-150",
@@ -4594,7 +4742,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 43
     },
     {
       "id": "course-151",
@@ -4633,7 +4782,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 95
     },
     {
       "id": "course-152",
@@ -4672,7 +4822,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 94
     },
     {
       "id": "course-153",
@@ -4690,7 +4841,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 85
     },
     {
       "id": "course-154",
@@ -4708,7 +4860,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 78
     },
     {
       "id": "course-155",
@@ -4726,7 +4879,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 85
     },
     {
       "id": "course-156",
@@ -4772,7 +4926,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 79
     },
     {
       "id": "course-157",
@@ -4811,7 +4966,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 88
     },
     {
       "id": "course-158",
@@ -4836,7 +4992,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 80
     },
     {
       "id": "course-159",
@@ -4882,7 +5039,8 @@
         }
       ],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 55
     },
     {
       "id": "course-160",
@@ -4907,7 +5065,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 84
     },
     {
       "id": "course-161",
@@ -4946,7 +5105,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "course-162",
@@ -4964,7 +5124,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 79
     },
     {
       "id": "course-163",
@@ -4989,7 +5150,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 87
     },
     {
       "id": "course-164",
@@ -5007,7 +5169,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 86
     },
     {
       "id": "course-165",
@@ -5025,7 +5188,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 36
     },
     {
       "id": "course-166",
@@ -5057,7 +5221,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 87
     },
     {
       "id": "course-167",
@@ -5117,7 +5282,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 79
     },
     {
       "id": "course-168",
@@ -5135,7 +5301,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 80
     },
     {
       "id": "course-169",
@@ -5160,7 +5327,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 89
     },
     {
       "id": "course-170",
@@ -5178,7 +5346,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-171",
@@ -5217,7 +5386,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 93
     },
     {
       "id": "course-172",
@@ -5256,7 +5426,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 56
     },
     {
       "id": "course-173",
@@ -5295,7 +5466,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 26
     },
     {
       "id": "course-174",
@@ -5320,7 +5492,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 92
     },
     {
       "id": "course-175",
@@ -5338,7 +5511,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 85
     },
     {
       "id": "course-176",
@@ -5363,7 +5537,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 35
     },
     {
       "id": "course-177",
@@ -5395,7 +5570,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 87
     },
     {
       "id": "course-178",
@@ -5413,7 +5589,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 69
     },
     {
       "id": "course-179",
@@ -5452,7 +5629,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 78
     },
     {
       "id": "course-180",
@@ -5470,7 +5648,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 76
     },
     {
       "id": "course-181",
@@ -5495,7 +5674,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 78
     },
     {
       "id": "course-182",
@@ -5520,7 +5700,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 83
     },
     {
       "id": "course-183",
@@ -5545,7 +5726,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-184",
@@ -5563,7 +5745,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 88
     },
     {
       "id": "course-185",
@@ -5616,7 +5799,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 61
     },
     {
       "id": "course-186",
@@ -5634,7 +5818,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 84
     },
     {
       "id": "course-187",
@@ -5659,7 +5844,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 94
     },
     {
       "id": "course-188",
@@ -5684,7 +5870,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 65
     },
     {
       "id": "course-189",
@@ -5702,7 +5889,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-190",
@@ -5727,7 +5915,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 89
     },
     {
       "id": "course-191",
@@ -5745,7 +5934,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 74
     },
     {
       "id": "course-192",
@@ -5777,7 +5967,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-193",
@@ -5795,7 +5986,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 94
     },
     {
       "id": "course-194",
@@ -5840,7 +6032,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 76
     },
     {
       "id": "course-197",
@@ -5858,7 +6051,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 78
     },
     {
       "id": "course-198",
@@ -5876,7 +6070,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 79
     },
     {
       "id": "course-199",
@@ -5894,7 +6089,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 94
     },
     {
       "id": "course-200",
@@ -5953,7 +6149,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 18
     },
     {
       "id": "course-203",
@@ -5978,7 +6175,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 87
     },
     {
       "id": "course-204",
@@ -6013,7 +6211,8 @@
         }
       ],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 80
     },
     {
       "id": "course-206",
@@ -6031,7 +6230,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 80
     },
     {
       "id": "course-207",
@@ -6059,7 +6259,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 83
     },
     {
       "id": "course-209",
@@ -6077,7 +6278,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 88
     },
     {
       "id": "course-210",
@@ -6102,7 +6304,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 95
     },
     {
       "id": "course-211",
@@ -6127,7 +6330,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-212",
@@ -6145,7 +6349,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 32
     },
     {
       "id": "course-213",
@@ -6163,7 +6368,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "course-214",
@@ -6188,7 +6394,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 50
     },
     {
       "id": "course-215",
@@ -6213,7 +6420,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 84
     },
     {
       "id": "course-216",
@@ -6238,7 +6446,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 25
     },
     {
       "id": "course-217",
@@ -6263,7 +6472,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 85
     },
     {
       "id": "course-218",
@@ -6281,7 +6491,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-219",
@@ -6306,7 +6517,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "course-220",
@@ -6324,7 +6536,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 46
     },
     {
       "id": "course-221",
@@ -6342,7 +6555,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 91
     },
     {
       "id": "course-222",
@@ -6360,7 +6574,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 40
     },
     {
       "id": "course-223",
@@ -6395,7 +6610,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "course-225",
@@ -6433,7 +6649,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "course-228",
@@ -6458,7 +6675,8 @@
         }
       ],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-229",
@@ -6476,7 +6694,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "course-230",
@@ -6511,7 +6730,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 88
     },
     {
       "id": "course-232",
@@ -6556,7 +6776,8 @@
         }
       ],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 84
     },
     {
       "id": "course-235",
@@ -6591,7 +6812,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 94
     },
     {
       "id": "course-237",
@@ -6619,7 +6841,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 79
     },
     {
       "id": "course-239",
@@ -6657,7 +6880,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 85
     },
     {
       "id": "course-242",
@@ -6675,7 +6899,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 92
     },
     {
       "id": "course-243",
@@ -6700,7 +6925,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 83
     },
     {
       "id": "course-244",
@@ -6725,7 +6951,8 @@
         }
       ],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 83
     },
     {
       "id": "course-245",
@@ -6760,7 +6987,8 @@
         }
       ],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 92
     },
     {
       "id": "course-247",
@@ -6778,7 +7006,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 24
     },
     {
       "id": "course-248",
@@ -6806,7 +7035,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 90
     },
     {
       "id": "course-250",
@@ -6898,7 +7128,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "course-257",
@@ -6916,7 +7147,8 @@
       ],
       "questions": [],
       "createdAt": "2026-09-22T00:00:00.000Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 96
     },
     {
       "id": "course-258",
@@ -7006,7 +7238,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 70
     },
     {
       "id": "f5043fd0-5dce-4704-a975-0d7f91858fdc",
@@ -7065,7 +7298,8 @@
       ],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 68
     },
     {
       "id": "e205ca00-1e7f-42c9-bda6-4b1661a6e2c1",
@@ -7136,7 +7370,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "7ff1f206-ef29-48f4-a349-0c6ce28722a0",
@@ -7180,7 +7415,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "12ca949b-9250-4c85-ae73-21e3b3b9f8df",
@@ -7232,7 +7468,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 91
     },
     {
       "id": "d7a37152-f8b6-4106-9e0b-63433348a5c8",
@@ -7279,7 +7516,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 81
     },
     {
       "id": "fa38ee8a-8e01-433a-a477-9188b290e2ca",
@@ -7339,7 +7577,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 65
     },
     {
       "id": "e2c75580-649c-4993-9ff4-952a7376e0cc",
@@ -7375,7 +7614,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 61
     },
     {
       "id": "d100c316-a54f-4195-ac72-4523d5dcc6ef",
@@ -7435,7 +7675,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 57
     },
     {
       "id": "1d0a3a75-5b37-4281-b650-1a985966b87e",
@@ -7455,7 +7696,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 45
     },
     {
       "id": "363cec06-06d2-4f1c-bfe4-9b14111f516b",
@@ -7507,7 +7749,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 88
     },
     {
       "id": "b6f39fa9-9876-4292-a640-5d980f194761",
@@ -7567,7 +7810,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 49
     },
     {
       "id": "ec74aa4e-a795-4eee-bae4-415c1a81bb5a",
@@ -7626,7 +7870,8 @@
       ],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 55
     },
     {
       "id": "02f713ee-1a2f-4997-a68f-a2387a33b35f",
@@ -7670,7 +7915,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 54
     },
     {
       "id": "e2eb2c58-6c66-4d97-b51b-548c9638e909",
@@ -7753,7 +7999,8 @@
       ],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 58
     },
     {
       "id": "cb741b64-8937-48bd-9b3c-d7cd27139b32",
@@ -7829,7 +8076,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 60
     },
     {
       "id": "44b44e94-68da-4946-b620-91894e5633d6",
@@ -7968,7 +8216,8 @@
       ],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 66
     },
     {
       "id": "8367b394-33bf-48c2-b454-834beef94a99",
@@ -8044,7 +8293,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 93
     },
     {
       "id": "59a1e70a-d6bb-4060-859d-97d815c7c9b1",
@@ -8147,7 +8397,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 74
     },
     {
       "id": "bf9f8f74-d6c9-4302-b26a-5d72d73c4641",
@@ -8199,7 +8450,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 65
     },
     {
       "id": "2794b83f-f107-47a2-914c-6a3e294af1a1",
@@ -8282,7 +8534,8 @@
       ],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 65
     },
     {
       "id": "5a2875f3-6581-4bb8-aeee-bcdd8fb72fa5",
@@ -8334,7 +8587,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 73
     },
     {
       "id": "93ad4eb6-643d-4154-81b3-e1289b66b551",
@@ -8390,7 +8644,8 @@
       ],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "243b0dee-efde-4aa0-b97c-6c1072868f07",
@@ -8426,7 +8681,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 86
     },
     {
       "id": "273d0159-5b3b-4be7-8473-6bc0ab76602b",
@@ -8461,7 +8717,8 @@
       ],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 88
     },
     {
       "id": "9e3c0bb7-ff29-4f8f-81d9-5fcdcacf4bf9",
@@ -8489,7 +8746,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 90
     },
     {
       "id": "0630722c-7419-4ad5-9067-a1d2dd9fa97a",
@@ -8533,7 +8791,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 91
     },
     {
       "id": "38c9f1ed-7a1e-459b-84bf-ef411109f0bc",
@@ -8585,7 +8844,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 49
     },
     {
       "id": "d1c4f94e-7c71-40b3-b349-5b981e3b9d15",
@@ -8629,7 +8889,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 87
     },
     {
       "id": "e8821593-2fee-482f-99f7-f838641e0fcc",
@@ -8681,7 +8942,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 72
     },
     {
       "id": "152ca099-e821-421c-8657-cbc79b8b3792",
@@ -8701,7 +8963,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 86
     },
     {
       "id": "3c01173d-1ea0-4b8d-941b-fd44789fe721",
@@ -8777,7 +9040,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 65
     },
     {
       "id": "a3f471ef-128b-4cd5-b3b3-7a3d997cbe28",
@@ -8805,7 +9069,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 86
     },
     {
       "id": "8a01d5c1-0c35-4d77-9c38-de09e33df085",
@@ -8849,7 +9114,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 93
     },
     {
       "id": "73cc4fb9-238c-47e2-83e1-51027f2c4115",
@@ -8925,7 +9191,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 97
     },
     {
       "id": "1ecab9fd-4424-429c-8acc-21184919e928",
@@ -9001,7 +9268,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 56
     },
     {
       "id": "1450221f-0c23-4e07-97a8-7471b67ca273",
@@ -9053,7 +9321,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 95
     },
     {
       "id": "65d52d1b-410c-4cf9-bdbd-699a695ca18d",
@@ -9073,7 +9342,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 83
     },
     {
       "id": "37a38ae5-b3e8-4431-81fd-70425bb105da",
@@ -9133,7 +9403,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 86
     },
     {
       "id": "ee255bf9-c179-4798-9f35-1d9d2fe42ac0",
@@ -9169,7 +9440,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 39
     },
     {
       "id": "6dbf7dd4-c43d-4834-b24d-64648299ac32",
@@ -9229,7 +9501,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 97
     },
     {
       "id": "419f25d7-4ed4-452f-9bf3-7758fc7e4115",
@@ -9313,7 +9586,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 65
     },
     {
       "id": "a1a6bfb7-7b12-4834-b738-2b4dbc5c9bd2",
@@ -9381,7 +9655,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "3c72d787-0274-4383-a9d1-601539b91689",
@@ -9417,7 +9692,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "29109537-8d12-4268-9f2d-4a6163f9ab53",
@@ -9445,7 +9721,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 91
     },
     {
       "id": "c35f78dd-e71c-4234-a1b9-7a7da5e309fc",
@@ -9505,7 +9782,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 83
     },
     {
       "id": "4cdf9d49-af6c-4edf-a658-9189c42d97c0",
@@ -9541,7 +9819,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 74
     },
     {
       "id": "f86b4e31-6df2-42e1-a20e-b785afe6281a",
@@ -9633,7 +9912,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 56
     },
     {
       "id": "0569cc2d-ab18-4072-bc3d-9ef8d92daadb",
@@ -9661,7 +9941,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 74
     },
     {
       "id": "46523e65-76d4-4f31-99fc-396f3599f782",
@@ -9681,7 +9962,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 79
     },
     {
       "id": "bb71ec94-9ff8-4e86-863e-a22c3cf25cde",
@@ -9725,7 +10007,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 94
     },
     {
       "id": "b14e7dad-0ba3-4644-8a01-9460e21544d7",
@@ -9761,7 +10044,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 87
     },
     {
       "id": "e9489b81-c0d0-40f6-8af4-c5559358cc63",
@@ -9829,7 +10113,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 97
     },
     {
       "id": "393814d3-13b6-4ad2-81cb-fa07654f154e",
@@ -9849,7 +10134,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 73
     },
     {
       "id": "5792def3-864d-4b5e-8736-fe827fe44a0c",
@@ -9933,7 +10219,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 86
     },
     {
       "id": "22abc19e-8c63-4618-82bd-94b9bbad4c20",
@@ -9977,7 +10264,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 90
     },
     {
       "id": "8b1d180d-9a7e-47cf-aaf1-96bb1602c9e8",
@@ -9997,7 +10285,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 76
     },
     {
       "id": "38d093b3-6dd5-40fa-9738-ef3bc0d49f54",
@@ -10073,7 +10362,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 84
     },
     {
       "id": "c47ed5f9-7900-41de-94f1-3dd00d379fb0",
@@ -10117,7 +10407,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 89
     },
     {
       "id": "6c8f9074-a60e-4317-9474-ceda825f30ec",
@@ -10265,7 +10556,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 46
     },
     {
       "id": "5434b3ad-9843-487b-8ab5-46aa06411866",
@@ -10301,7 +10593,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "ce3fd032-f615-4825-9d12-52bab9389ba7",
@@ -10337,7 +10630,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 83
     },
     {
       "id": "fc00f463-75df-4ef2-9b5e-9c665aba54b3",
@@ -10397,7 +10691,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 85
     },
     {
       "id": "95b04cc4-38ef-4860-b720-c0bd9f74903d",
@@ -10449,7 +10744,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 71
     },
     {
       "id": "38190313-2d52-4392-a2d7-26f5f96bcd6d",
@@ -10525,7 +10821,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 64
     },
     {
       "id": "fe6e2039-fec0-4ed8-8c39-22100cf144f9",
@@ -10625,7 +10922,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 91
     },
     {
       "id": "e889509f-eddc-466c-9777-2f5c195289d0",
@@ -10693,7 +10991,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 86
     },
     {
       "id": "d8c9c18a-e454-4473-a9be-9d6e4b2e028b",
@@ -10745,7 +11044,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 64
     },
     {
       "id": "05a83354-c396-49e5-b2ef-8db811c636ff",
@@ -10805,7 +11105,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 77
     },
     {
       "id": "914f6d58-47df-42a4-a11e-9c4666c78a15",
@@ -10881,7 +11182,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 88
     },
     {
       "id": "cd5bd987-d0b9-4b81-8072-d2ff7cef3802",
@@ -10909,7 +11211,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 85
     },
     {
       "id": "1b486cb9-1d08-4698-b4cc-531428a73eea",
@@ -11009,7 +11312,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 16
     },
     {
       "id": "3b25f19f-4648-4d41-9b3a-fbb48267548c",
@@ -11069,7 +11373,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 73
     },
     {
       "id": "848a0010-3c50-47e7-926e-164ae9b48c39",
@@ -11145,7 +11450,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 74
     },
     {
       "id": "a30c727d-ad99-40c6-8cbf-e8c8aad7c260",
@@ -11213,7 +11519,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 59
     },
     {
       "id": "762c6876-93d1-4751-8266-ae540d46fb5c",
@@ -11273,7 +11580,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 90
     },
     {
       "id": "7c9d4e1a-f8ad-4c24-abdc-b30a0ee5226a",
@@ -11325,7 +11633,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 72
     },
     {
       "id": "feb45537-ded7-457c-ba91-577db04c6fbf",
@@ -11369,7 +11678,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 85
     },
     {
       "id": "48cb028d-4b44-4c4a-bbc3-bb34a10291a2",
@@ -11397,7 +11707,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "72978545-fb82-4a82-a504-67f396d2047d",
@@ -11473,7 +11784,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 94
     },
     {
       "id": "4296e365-bc8b-47d1-a4a5-02ab4cedc4f3",
@@ -11493,7 +11805,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 76
     },
     {
       "id": "bafd1487-a30c-48f0-93e9-b670c21dad02",
@@ -11553,7 +11866,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 48
     },
     {
       "id": "1899e5a3-7105-4170-b2f1-af8d5e16337d",
@@ -11613,7 +11927,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 34
     },
     {
       "id": "563d1a76-9721-4581-afc5-100fef6f0e5d",
@@ -11665,7 +11980,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 96
     },
     {
       "id": "0a3242f6-93a0-43c5-9eb7-f5f8f2abe23e",
@@ -11709,7 +12025,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 83
     },
     {
       "id": "e4c8e724-09a4-4044-a4a7-32d25579618c",
@@ -11753,7 +12070,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 68
     },
     {
       "id": "4e7dde0e-ea78-4976-bfee-b3bec99a69c1",
@@ -11781,7 +12099,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 68
     },
     {
       "id": "7ae187b2-1444-45c8-a88b-a7b79fbbd819",
@@ -11801,7 +12120,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "74bb1bbe-d655-4bf6-ba8a-1a129a426279",
@@ -11853,7 +12173,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 90
     },
     {
       "id": "8edf3609-ae9b-4f39-98dd-ee0214848e91",
@@ -11881,7 +12202,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "8c0330d4-52f3-4247-8e64-356374e8cdf5",
@@ -11901,7 +12223,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 65
     },
     {
       "id": "04599c32-8104-4890-b33e-293521a21787",
@@ -11921,7 +12244,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 82
     },
     {
       "id": "13d5a3a9-125f-42d4-8d59-d7df6d28d054",
@@ -11997,7 +12321,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 35
     },
     {
       "id": "9cd9a083-aa20-4504-8447-47618e3e691a",
@@ -12041,7 +12366,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 51
     },
     {
       "id": "2debd237-c268-4a17-800a-c1074fb4d970",
@@ -12061,7 +12387,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 43
     },
     {
       "id": "a384514d-d957-445d-b2cd-3b3936d1351a",
@@ -12089,7 +12416,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 87
     },
     {
       "id": "3150200f-c957-4c14-9e56-a289efe0c73e",
@@ -12109,7 +12437,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "f31d0518-9dbe-4fbf-ba30-d2727b6241ea",
@@ -12152,7 +12481,8 @@
       ],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 89
     },
     {
       "id": "ff6606e7-19ce-429b-8230-3db5c130f2b6",
@@ -12204,7 +12534,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 78
     },
     {
       "id": "decd1745-0663-4b57-a9f7-33756753561d",
@@ -12248,7 +12579,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 66
     },
     {
       "id": "80ac9928-d80b-44e3-9786-695cddc8a38c",
@@ -12284,7 +12616,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 52
     },
     {
       "id": "13884f98-a729-4013-85f5-2e868f40eb88",
@@ -12312,7 +12645,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 84
     },
     {
       "id": "6d00e5a8-8f79-4b7e-80e1-6d887800093c",
@@ -12343,7 +12677,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 61
     },
     {
       "id": "729794e1-34c8-4326-82b7-0d087c91e32d",
@@ -12371,7 +12706,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 67
     },
     {
       "id": "a71491fd-86d9-471a-a53b-378973751846",
@@ -12407,7 +12743,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 86
     },
     {
       "id": "00aed680-6beb-4cca-87be-22e42d6a6dd3",
@@ -12435,7 +12772,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 72
     },
     {
       "id": "442fad52-06f4-4cc9-b3fa-6ef41e4e3ff4",
@@ -12463,7 +12801,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 87
     },
     {
       "id": "23c153f2-bb0e-4f45-b503-b7ed7044f5cf",
@@ -12526,7 +12865,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 85
     },
     {
       "id": "d5e0bfa1-de89-4c3d-b319-3f4aa1d404d1",
@@ -12570,7 +12910,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 78
     },
     {
       "id": "d8e7391f-53c1-4660-92fc-449aa2c48a1d",
@@ -12646,7 +12987,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 60
     },
     {
       "id": "e012faa7-8efb-484b-8c7f-d72aee4d65fe",
@@ -12666,7 +13008,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 62
     },
     {
       "id": "a4a2b1ce-1289-4b8a-96eb-008cf3c9e77d",
@@ -12710,7 +13053,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 78
     },
     {
       "id": "8eface53-fe1e-4bde-8650-b09532c330f9",
@@ -12778,7 +13122,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 84
     },
     {
       "id": "d3d97807-f0b7-4ddf-ab10-d9f93320921c",
@@ -12822,7 +13167,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "fb5e17a4-5440-445f-9eda-2a7e3c593f85",
@@ -12890,7 +13236,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 59
     },
     {
       "id": "93bbb60c-bebd-4952-beba-69e16b7141fb",
@@ -12974,7 +13321,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 76
     },
     {
       "id": "728a7d4a-1eeb-4616-9964-bb5576e3987a",
@@ -13010,7 +13358,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 79
     },
     {
       "id": "3ee35ff4-7412-4b9d-b218-77c8926a767c",
@@ -13054,7 +13403,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 86
     },
     {
       "id": "5783a2ae-77df-4c30-ba06-2374dfd2f8cc",
@@ -13098,7 +13448,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 89
     },
     {
       "id": "a13a2616-49b2-4c0d-a564-abcb710c94aa",
@@ -13158,7 +13509,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 74
     },
     {
       "id": "b54fad4e-7318-4347-b6c9-8ce3b1802d82",
@@ -13186,7 +13538,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 86
     },
     {
       "id": "e1e3f74f-68fd-4981-a382-459d847dc755",
@@ -13238,7 +13591,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 88
     },
     {
       "id": "2919959c-87d9-4973-97f0-7754bcf7f923",
@@ -13274,7 +13628,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 88
     },
     {
       "id": "19ad57bd-69f6-4dad-876d-fd365a2280f8",
@@ -13326,7 +13681,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 84
     },
     {
       "id": "04f88257-9883-4896-9308-61d1c29aa011",
@@ -13370,7 +13726,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 75
     },
     {
       "id": "35d4003d-b686-4743-a517-6c0ad8e03507",
@@ -13422,7 +13779,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 94
     },
     {
       "id": "4b885c3f-c2ea-4ce8-ac95-fdc3866e1ae9",
@@ -13498,7 +13856,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 67
     },
     {
       "id": "38a27838-ecb5-4593-a32d-f85594e4a92f",
@@ -13582,7 +13941,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 73
     },
     {
       "id": "c9fa03f7-5553-41fb-ae6c-f1efdbba2119",
@@ -13602,7 +13962,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 83
     },
     {
       "id": "94af6e13-f277-45b2-ae60-3823f7bba5a4",
@@ -13661,7 +14022,8 @@
       ],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 91
     },
     {
       "id": "7e8d4176-69bb-427d-a533-ca64d0d88c15",
@@ -13705,7 +14067,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 58
     },
     {
       "id": "db27ce59-fe7d-436e-b0ff-a35886d62e56",
@@ -13725,7 +14088,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 74
     },
     {
       "id": "00174a2d-71dd-437e-8ebd-3bb08fc31889",
@@ -13785,7 +14149,8 @@
       "questions": [],
       "status": "approved",
       "createdAt": "2026-09-22T13:29:05.964Z",
-      "imported": true
+      "imported": true,
+      "initialScore": 68
     },
     {
       "id": "2458bb7e-21e1-4f9f-bc3b-2cc023cdbac6",

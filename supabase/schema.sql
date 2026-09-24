@@ -11,6 +11,7 @@ create table if not exists reviews (
   created_at timestamptz not null default now(), moderated_at timestamptz, helpful integer not null default 0,
   primary key (course_id, id)
 );
+alter table courses add column if not exists initial_score smallint check (initial_score between 0 and 100);
 alter table reviews add column if not exists overall_rating smallint check (overall_rating between 1 and 5);
 alter table reviews add column if not exists teaching_rating smallint check (teaching_rating between 1 and 5);
 alter table reviews add column if not exists value_rating smallint check (value_rating between 1 and 5);

@@ -19,7 +19,7 @@ async function main() {
   if (!db.configured()) throw new Error('请先设置 SUPABASE_URL 和 SUPABASE_SERVICE_ROLE_KEY 环境变量');
   const courses = [], reviews = [], questions = [], answers = [];
   for (const course of source.courses || []) {
-    courses.push({ id: course.id, name: course.name, teacher: course.teacher || '暂未收录', category: course.category || '通识选修课', status: status(course), created_at: course.createdAt || new Date().toISOString(), moderated_at: course.moderatedAt || null, imported: Boolean(course.imported) });
+    courses.push({ id: course.id, name: course.name, teacher: course.teacher || '暂未收录', category: course.category || '通识选修课', status: status(course), created_at: course.createdAt || new Date().toISOString(), moderated_at: course.moderatedAt || null, imported: Boolean(course.imported), ...(course.initialScore == null ? {} : { initial_score: course.initialScore }) });
     for (const review of course.reviews || []) reviews.push({ course_id: course.id, id: review.id, content: review.content, source: review.source || '同学评价', status: status(review), created_at: review.createdAt || new Date().toISOString(), moderated_at: review.moderatedAt || null, helpful: review.helpful || 0, overall_rating: review.overallRating || null, teaching_rating: review.teachingRating || null, value_rating: review.valueRating || null, recommendation: review.recommendation || null });
     for (const question of course.questions || []) {
       questions.push({ course_id: course.id, id: question.id, content: question.content, created_at: question.createdAt || new Date().toISOString() });
