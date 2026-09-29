@@ -1,5 +1,9 @@
 # Repository guidance
 
+## Development scope
+
+- During the current development phase, focus on the web application and its supporting APIs. Do not modify, extend, or otherwise develop the `miniprogram/` directory unless the user explicitly asks for it. When miniprogram synchronization is needed later, wait for the user's instruction before updating that directory.
+
 ## Run and deploy
 
 - `npm start` (or `npm run dev`) runs the dependency-free Node server at `http://localhost:3000` (`PORT` overrides the port); it serves `public/` and a JSON-backed `/api`. There is no npm install, build, lint, or test script. For JS changes, run `node --check` on affected files and smoke-check `GET http://localhost:3000/api/courses`.

@@ -1,3 +1,18 @@
-本地 Web       ✅ 可运行
-Vercel 网站    ✅ 已开启，使用 Supabase 数据库
-微信小程序     ✅ 可运行，使用 Supabase Edge Function
+选课系统访问地址
+================
+
+线上网站（Vercel）：
+https://course-selection-8wuxb316y-gengyibo521.vercel.app/
+
+线上网站 API 检查地址：
+https://course-selection-8wuxb316y-gengyibo521.vercel.app/api/courses
+
+本地开发网站：
+http://localhost:3000/
+
+微信小程序 API（Supabase Edge Function）：
+https://hfimjntwnfvlhrvxctmd.supabase.co/functions/v1/api
+
+备注：线上网站使用 Supabase 数据库；本地网站使用 data/courses.json。
+上述 Vercel 链接来自本项目 GitHub 仓库最新成功的生产部署记录；当前直接访问会跳转到 Vercel 登录页，可能需要先登录或关闭 Vercel Deployment Protection 才能公开访问。
+此前记录的 course-selection.vercel.app 并非本项目，请勿使用。
